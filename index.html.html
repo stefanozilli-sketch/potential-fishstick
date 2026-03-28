@@ -1,0 +1,3572 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ri-Mani — Il packaging che scompare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   RI-MANI v5 · ZEROPACK EDITION
+   Aesthetic: Biomorphic Tech — Dark Organic Luxury
+   Palette: Deep Forest / Acid Green / Bone White
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --void:      #080c07;
+  --void2:     #0a0f08;
+  --forest:    #0e1b0f;
+  --moss:      #183320;
+  --emerald:   #00c864;
+  --acid:      #6eff8c;
+  --acid2:     #9effb4;
+  --acid3:     #d0ffe0;
+  --bone:      #f2ece0;
+  --bone2:     #e4ddd0;
+  --slate:     rgba(242,236,224,.6);
+  --slate2:    rgba(242,236,224,.38);
+  --slate3:    rgba(242,236,224,.14);
+  --border:    rgba(0,200,100,.12);
+  --border2:   rgba(0,200,100,.22);
+  --glow-g:    rgba(0,200,100,.18);
+  --glow-g2:   rgba(110,255,140,.28);
+
+  --ease:      cubic-bezier(.16,1,.3,1);
+  --ease2:     cubic-bezier(.65,0,.35,1);
+  --sec-pad:   clamp(80px,10vw,140px) clamp(28px,6vw,96px);
+}
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--void);
+  color: var(--bone);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── GRAIN ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9990; opacity: .45; mix-blend-mode: overlay;
+}
+
+/* ─── AMBIENT ORBS ─── */
+.ambient { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.orb {
+  position:absolute; border-radius:50%; filter:blur(110px);
+  animation: orbDrift 24s ease-in-out infinite;
+}
+.orb-1 { width:700px;height:700px; background:radial-gradient(circle,rgba(0,200,100,.14) 0%,transparent 68%); top:-200px;right:-120px; animation-duration:26s; }
+.orb-2 { width:500px;height:500px; background:radial-gradient(circle,rgba(0,200,100,.07) 0%,transparent 70%); bottom:5%;left:-80px; animation-duration:32s;animation-delay:-11s; }
+.orb-3 { width:380px;height:380px; background:radial-gradient(circle,rgba(110,255,140,.05) 0%,transparent 70%); top:38%;right:22%; animation-duration:21s;animation-delay:-7s; }
+.orb-4 { width:320px;height:320px; background:radial-gradient(circle,rgba(200,160,64,.06) 0%,transparent 70%); bottom:20%;right:10%; animation-duration:25s;animation-delay:-15s; }
+@keyframes orbDrift {
+  0%,100%{ transform:translate(0,0) scale(1); }
+  33%    { transform:translate(28px,-44px) scale(1.06); }
+  66%    { transform:translate(-22px,32px) scale(.94); }
+}
+
+/* ─── CURSOR ─── */
+#cur,#cur2 { position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);will-change:left,top; }
+#cur { width:7px;height:7px;background:var(--acid);mix-blend-mode:difference;transition:width .12s var(--ease),height .12s var(--ease); }
+#cur2 { width:34px;height:34px;border:1px solid rgba(110,255,140,.36);transition:all .09s ease; }
+body.hov #cur { width:18px;height:18px; }
+body.hov #cur2 { width:54px;height:54px;opacity:.38; }
+
+/* ─── PAGE SYSTEM ─── */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ─── SCROLL REVEAL ─── */
+.rv { opacity:0;transform:translateY(52px);transition:opacity 1s var(--ease),transform 1s var(--ease); }
+.rv.on { opacity:1;transform:none; }
+.rv.d1{transition-delay:.1s} .rv.d2{transition-delay:.22s} .rv.d3{transition-delay:.34s}
+.rv.d4{transition-delay:.46s} .rv.d5{transition-delay:.58s} .rv.d6{transition-delay:.7s}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:30px clamp(28px,6vw,96px);
+  transition:all .6s var(--ease);
+}
+nav.sc {
+  background:rgba(5,9,7,.94);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(32px) saturate(160%);
+  padding:18px clamp(28px,6vw,96px);
+}
+.nav-logo {
+  font-family:'Playfair Display',serif;
+  font-size:1.85rem;font-weight:900;color:var(--acid);
+  text-decoration:none;letter-spacing:-.04em;line-height:1;
+}
+.nav-logo em { color:var(--bone);font-style:italic;font-weight:400; }
+.nav-links { display:flex;gap:44px;list-style:none;position:absolute;left:50%;transform:translateX(-50%); }
+.nav-links a {
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(242,236,224,.38);text-decoration:none;font-weight:600;
+  transition:color .25s;position:relative;
+}
+.nav-links a::after { content:'';position:absolute;left:0;bottom:-3px;width:0;height:1px;background:var(--acid);transition:width .3s var(--ease); }
+.nav-links a:hover,
+.nav-links a.active { color:var(--acid); }
+.nav-links a:hover::after { width:100%; }
+.nav-cta {
+  border:1px solid rgba(110,255,140,.38);color:var(--acid);
+  padding:10px 28px;border-radius:2px;
+  font-family:'Outfit',sans-serif;font-size:.62rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+  text-decoration:none;cursor:none;
+  transition:all .3s var(--ease);position:relative;overflow:hidden;
+}
+.nav-cta::before { content:'';position:absolute;inset:0;background:var(--acid);transform:translateX(-101%);transition:transform .3s var(--ease); }
+.nav-cta span { position:relative;z-index:1; }
+.nav-cta:hover { color:var(--void); }
+.nav-cta:hover::before { transform:none; }
+
+/* ═══════════════════════════════════════
+   SECTION COMMONS
+═══════════════════════════════════════ */
+section { padding:var(--sec-pad);position:relative; }
+
+.eyebrow { display:flex;align-items:center;gap:14px;margin-bottom:26px; }
+.eyebrow-line { width:36px;height:1px;background:var(--acid);flex-shrink:0; }
+.eyebrow span { font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--acid); }
+
+.s-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,4.6vw,5rem);
+  font-weight:400;line-height:1.02;letter-spacing:-.03em;margin-bottom:24px;
+}
+.s-title strong { font-weight:900; }
+.s-title em { font-style:italic;color:var(--acid); }
+.s-body { font-size:1.06rem;line-height:1.86;color:var(--slate);max-width:560px; }
+
+/* ─── BUTTONS ─── */
+.btn-main {
+  background:var(--acid);color:var(--void);
+  padding:16px 44px;border-radius:2px;border:none;cursor:none;
+  font-family:'Outfit',sans-serif;font-size:.76rem;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+  position:relative;overflow:hidden;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.btn-main::before { content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent,rgba(255,255,255,.2),transparent);transform:translateX(-200%);transition:transform .5s var(--ease); }
+.btn-main:hover { transform:translateY(-3px);box-shadow:0 20px 56px rgba(110,255,140,.28),0 0 0 1px var(--acid); }
+.btn-main:hover::before { transform:translateX(200%); }
+.btn-main svg { transition:transform .25s var(--ease); }
+.btn-main:hover svg { transform:translateX(4px); }
+
+.btn-ghost {
+  border:1px solid rgba(242,236,224,.2);color:var(--bone);
+  padding:16px 44px;border-radius:2px;
+  font-family:'Outfit',sans-serif;font-size:.76rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;cursor:none;
+  transition:all .28s var(--ease);display:inline-block;
+}
+.btn-ghost:hover { border-color:var(--acid);color:var(--acid);transform:translateY(-3px); }
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+#hero {
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:120px clamp(28px,6vw,96px) 100px;
+  gap:80px;overflow:hidden;position:relative;
+}
+.hero-bg {
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 65% 65% at 62% 38%,rgba(13,51,20,.42) 0%,transparent 65%),
+    radial-gradient(ellipse 35% 45% at 5% 20%,rgba(0,200,100,.04) 0%,transparent 60%);
+}
+.hero-geo { position:absolute;inset:0;pointer-events:none;overflow:hidden; }
+.hero-geo svg { position:absolute;opacity:.04; }
+
+/* hero left */
+.hero-l { position:relative;z-index:2; }
+.hero-badge {
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:38px;
+  opacity:0;animation:fadeUp 1s var(--ease) .08s forwards;
+}
+.hero-badge-line { width:42px;height:1px;background:var(--acid); }
+.hero-badge span { font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acid); }
+
+.hero-h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.8rem,6.8vw,8rem);
+  font-weight:400;line-height:.92;letter-spacing:-.04em;margin-bottom:34px;
+  opacity:0;animation:fadeUp 1s var(--ease) .26s forwards;
+}
+.hero-h1 strong { font-weight:900;display:block; }
+.hero-h1 em { font-style:italic;color:var(--acid); }
+
+.hero-desc {
+  font-size:1.04rem;line-height:1.9;font-weight:400;
+  color:rgba(242,236,224,.54);max-width:480px;margin-bottom:54px;
+  opacity:0;animation:fadeUp 1s var(--ease) .44s forwards;
+}
+.hero-btns {
+  display:flex;gap:14px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 1s var(--ease) .6s forwards;
+}
+
+/* hero right */
+.hero-r {
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;gap:14px;
+  opacity:0;animation:fadeUp 1s var(--ease) .48s forwards;
+}
+.h-stats { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+.h-stat {
+  background:rgba(8,14,10,.9);border:1px solid var(--border);border-radius:16px;
+  padding:30px 26px;backdrop-filter:blur(16px);
+  transition:border-color .35s,transform .35s var(--ease),box-shadow .35s;position:relative;overflow:hidden;
+}
+.h-stat::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,200,100,.06),transparent);opacity:0;transition:opacity .35s; }
+.h-stat:hover { border-color:var(--border2);transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.45); }
+.h-stat:hover::before { opacity:1; }
+.h-stat-v { font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--acid);line-height:1;margin-bottom:7px; }
+.h-stat-v sup { font-size:1.3rem;vertical-align:super; }
+.h-stat-l { font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,224,.36); }
+
+.h-pkg {
+  background:rgba(8,14,10,.9);border:1px solid var(--border);border-radius:18px;
+  padding:28px 26px;backdrop-filter:blur(16px);
+  display:flex;align-items:center;gap:22px;
+  transition:border-color .35s,transform .35s var(--ease);
+}
+.h-pkg:hover { border-color:var(--border2);transform:translateY(-4px); }
+
+/* ZEROPACK thumb */
+.pkg-thumb {
+  width:72px;height:92px;flex-shrink:0;border-radius:12px;
+  background:linear-gradient(145deg,#c8e8c0,#a0d090);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3);
+  position:relative;overflow:hidden;
+}
+.pkg-thumb::after { content:'';position:absolute;top:0;left:0;right:0;height:44%;background:linear-gradient(to bottom,rgba(255,255,255,.24),transparent); }
+.pkg-thumb-brand { font-family:'Playfair Display',serif;font-size:.58rem;font-weight:900;color:#183320;position:relative;z-index:1; }
+.pkg-thumb-seal {
+  width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 33% 33%,#60e890,#00a040);
+  box-shadow:0 0 14px rgba(0,200,100,.75);
+  position:relative;z-index:1;
+  animation:sealPulse 3s ease-in-out infinite;
+}
+@keyframes sealPulse { 0%,100%{box-shadow:0 0 14px rgba(0,200,100,.75);}50%{box-shadow:0 0 26px rgba(0,200,100,1);} }
+
+.pkg-info h4 { font-size:1rem;font-weight:700;margin-bottom:7px; }
+.pkg-info p  { font-size:.78rem;line-height:1.65;color:var(--slate2); }
+.pkg-tag {
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,200,100,.08);border:1px solid rgba(0,200,100,.22);
+  border-radius:100px;padding:4px 10px;margin-top:10px;
+  font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.1em;color:var(--acid);
+}
+.pkg-tag-dot { width:5px;height:5px;border-radius:50%;background:var(--acid);box-shadow:0 0 6px var(--acid);animation:sealPulse 3s ease-in-out infinite; }
+
+.h-feats { display:grid;grid-template-columns:repeat(3,1fr);gap:10px; }
+.h-feat {
+  background:rgba(8,14,10,.9);border:1px solid rgba(242,236,224,.07);border-radius:12px;
+  padding:20px 16px;text-align:center;
+  transition:border-color .3s,transform .3s var(--ease);
+}
+.h-feat:hover { border-color:var(--border);transform:translateY(-4px); }
+.h-feat-v { font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:900;color:var(--acid);line-height:1;margin-bottom:5px; }
+.h-feat-l { font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,236,224,.34);line-height:1.45; }
+
+/* floating badge */
+.hero-float-badge {
+  position:absolute;bottom:52px;right:clamp(28px,6vw,96px);z-index:3;
+  display:flex;align-items:center;gap:14px;
+  background:rgba(8,14,10,.92);border:1px solid var(--border);
+  padding:16px 22px;border-radius:100px;backdrop-filter:blur(20px);
+  opacity:0;animation:fadeUp 1s var(--ease) .9s forwards;
+}
+.hfb-dot { width:8px;height:8px;border-radius:50%;background:var(--acid);box-shadow:0 0 10px var(--acid);animation:sealPulse 2.5s infinite; }
+.hfb-val { font-family:'Playfair Display',serif;font-size:.98rem;font-weight:900;color:var(--acid);line-height:1; }
+.hfb-text { font-size:.62rem;letter-spacing:.06em;color:var(--slate2); }
+
+/* scroll indicator */
+.hero-scroll { position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.35;pointer-events:none; }
+.scroll-pill { width:22px;height:38px;border:1.5px solid var(--bone2);border-radius:100px;display:flex;justify-content:center;padding-top:7px; }
+.scroll-dot { width:3px;height:8px;background:var(--acid);border-radius:100px;animation:scrollBob 1.8s ease-in-out infinite; }
+@keyframes scrollBob { 0%,100%{transform:translateY(0);}50%{transform:translateY(10px);} }
+.hero-scroll span { font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.24em;text-transform:uppercase;color:var(--bone2); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(44px);}to{opacity:1;transform:none;} }
+
+/* ─── MARQUEE ─── */
+.marquee {
+  overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:18px 0;background:rgba(5,9,7,.88);position:relative;z-index:2;
+}
+.mq-inner {
+  display:flex;gap:0;white-space:nowrap;
+  animation:marqueeRoll 38s linear infinite;
+}
+.mq-i { font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,236,224,.32);padding:0 28px; }
+.mq-sep { color:var(--acid);margin-left:28px; }
+@keyframes marqueeRoll { to{transform:translateX(-50%);} }
+
+/* ═══════════════════════════════════════
+   PROBLEMA
+═══════════════════════════════════════ */
+#problema { background:var(--void2); }
+.p-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:72px; }
+.p-card {
+  border:1px solid var(--border);border-radius:18px;padding:42px 36px;
+  background:rgba(8,14,10,.6);position:relative;overflow:hidden;
+  transition:all .45s var(--ease);
+}
+.p-card::after { content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--moss),var(--acid));transform:scaleX(0);transition:transform .5s var(--ease);transform-origin:left; }
+.p-card:hover { border-color:var(--border2);transform:translateY(-10px);box-shadow:0 40px 90px rgba(0,0,0,.48); }
+.p-card:hover::after { transform:scaleX(1); }
+.p-n { font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.2em;color:var(--acid);margin-bottom:18px;opacity:.7; }
+.p-card h3 { font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;margin-bottom:16px;line-height:1.2; }
+.p-card p  { font-size:.88rem;line-height:1.82;color:var(--slate2); }
+
+/* ═══════════════════════════════════════
+   SISTEMA / ZEROPACK
+═══════════════════════════════════════ */
+#sistema { background:linear-gradient(160deg,var(--void) 0%,var(--forest) 100%); }
+
+.sistema-wrap {
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:start;margin-top:80px;
+}
+
+/* ZEROPACK 3D Visual */
+.zp-stage {
+  display:flex;justify-content:center;align-items:center;
+  position:relative;perspective:1000px;
+  min-height:520px;
+}
+.zp-glow {
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(0,200,100,.16),transparent);
+  pointer-events:none;
+}
+.zp-3d {
+  width:220px;height:310px;position:relative;
+  transform-style:preserve-3d;
+  animation:zpFloat 9s ease-in-out infinite;
+  transform:rotateY(-12deg) rotateX(6deg);
+  cursor:none;
+}
+@keyframes zpFloat {
+  0%,100%{transform:rotateY(-12deg) rotateX(6deg) translateY(0);}
+  50%{transform:rotateY(-14deg) rotateX(4deg) translateY(-18px);}
+}
+
+/* Front face */
+.zp-face-f {
+  position:absolute;inset:0;
+  background:linear-gradient(165deg,#c8e0c0 0%,#a0c888 40%,#7ab050 80%,#5a9038 100%);
+  border-radius:18px;
+  box-shadow:
+    0 40px 100px rgba(0,0,0,.7),
+    0 0 0 1px rgba(255,255,255,.22),
+    inset 0 1px 0 rgba(255,255,255,.4),
+    0 0 60px rgba(0,200,100,.22);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:28px 22px 22px;overflow:hidden;
+}
+.zp-face-f::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:50%;
+  background:linear-gradient(to bottom,rgba(255,255,255,.18),transparent);
+  border-radius:18px 18px 0 0;
+}
+.zp-face-f::after {
+  content:'';position:absolute;inset:0;border-radius:18px;
+  background:linear-gradient(145deg,rgba(255,255,255,.08) 0%,transparent 50%,rgba(0,0,0,.12) 100%);
+}
+
+/* Side face */
+.zp-face-s {
+  position:absolute;top:6px;right:-24px;bottom:6px;width:26px;
+  background:linear-gradient(to right,#4a7830,#3a6028);
+  border-radius:0 10px 10px 0;
+  box-shadow:12px 20px 50px rgba(0,0,0,.5);
+}
+
+/* ZEROPACK logo on package */
+.zp-brand {
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;
+  color:#183320;letter-spacing:-.02em;position:relative;z-index:2;text-align:center;
+}
+.zp-brand em { font-style:italic;font-weight:400; }
+.zp-sub { font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(24,51,32,.55);font-family:'Space Mono',monospace;position:relative;z-index:2; }
+
+/* Freshness seal */
+.zp-seal-outer {
+  width:80px;height:80px;border-radius:50%;position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .8s var(--ease);
+}
+.zp-seal-outer.green {
+  background:radial-gradient(circle at 35% 35%,#80ff80,#00a040);
+  box-shadow:0 0 28px rgba(0,220,80,.7),0 0 60px rgba(0,200,80,.35);
+}
+.zp-seal-outer.amber {
+  background:radial-gradient(circle at 35% 35%,#ffe060,#c08010);
+  box-shadow:0 0 28px rgba(220,180,0,.7),0 0 60px rgba(200,160,0,.35);
+}
+.zp-seal-outer.red {
+  background:radial-gradient(circle at 35% 35%,#ff7060,#c01010);
+  box-shadow:0 0 28px rgba(220,60,40,.7),0 0 60px rgba(200,40,20,.35);
+}
+.zp-seal-inner { width:60%;height:60%;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(4px); }
+.zp-seal-label {
+  font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;
+  color:#183320;position:relative;z-index:2;
+  background:rgba(255,255,255,.3);border-radius:100px;padding:4px 12px;
+}
+
+/* Cert band */
+.zp-cert {
+  display:flex;align-items:center;gap:6px;
+  background:rgba(24,51,32,.3);border:1px solid rgba(24,51,32,.4);
+  border-radius:100px;padding:4px 10px;position:relative;z-index:2;
+}
+.zp-cert span { font-size:.46rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(24,51,32,.7);font-family:'Space Mono',monospace; }
+.zp-cert-dot { width:5px;height:5px;border-radius:50%;background:#183320;opacity:.6; }
+
+/* Annotations */
+.zp-ann {
+  position:absolute;display:flex;align-items:center;gap:0;z-index:4;pointer-events:none;
+}
+.ann-box {
+  background:rgba(5,9,7,.92);border:1px solid var(--border2);
+  border-radius:8px;padding:8px 14px;backdrop-filter:blur(16px);
+  white-space:nowrap;
+}
+.ann-box strong { display:block;font-size:.72rem;font-weight:700;color:var(--bone);margin-bottom:2px; }
+.ann-box span { font-size:.6rem;color:var(--slate2); }
+.ann-l1 { left:-172px;top:16%; }
+.ann-l2 { left:-172px;top:50%; }
+.ann-r1 { right:-168px;top:28%; }
+.ann-r2 { right:-168px;top:64%; }
+
+/* Package shadow */
+.zp-shadow {
+  position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);
+  width:160px;height:22px;background:rgba(0,0,0,.45);filter:blur(22px);border-radius:50%;
+  animation:shadowPulse 9s ease-in-out infinite;
+}
+@keyframes shadowPulse { 0%,100%{transform:translateX(-50%) scaleX(1);}50%{transform:translateX(-50%) scaleX(.72);} }
+
+/* Layers column */
+.layers-col { padding-top:8px; }
+.layer {
+  padding:30px 0;border-bottom:1px solid rgba(242,236,224,.07);
+  display:grid;grid-template-columns:56px 1fr;gap:22px;transition:all .3s;
+}
+.layer:last-of-type { border-bottom:none; }
+.layer-ico {
+  width:52px;height:52px;border-radius:12px;
+  background:rgba(0,200,100,.08);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;transition:transform .3s,background .3s;
+}
+.layer:hover .layer-ico { transform:scale(1.1);background:rgba(0,200,100,.16); }
+.layer-ico svg { width:22px;height:22px;stroke:var(--acid);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round; }
+.layer-tag { font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acid);margin-bottom:7px; }
+.layer-name { font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;margin-bottom:11px;line-height:1.2; }
+.layer-desc { font-size:.86rem;line-height:1.82;color:var(--slate2); }
+.layer-badge {
+  display:inline-flex;align-items:center;gap:6px;
+  border-radius:100px;padding:5px 12px;margin-top:11px;
+  font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.1em;
+}
+.badge-g  { background:rgba(0,200,100,.08);border:1px solid rgba(0,200,100,.22);color:var(--acid); }
+.badge-b  { background:rgba(110,200,255,.08);border:1px solid rgba(110,200,255,.22);color:#88ccff; }
+
+/* Freshness demo - legacy styles kept for compatibility */
+.fresh-panel { display:none; }
+.fp-title { font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--acid);margin-bottom:22px; }
+.fp-btns { display:flex;gap:8px;margin-bottom:22px; }
+.fp-btn {
+  flex:1;padding:14px 6px;background:transparent;
+  border:1px solid rgba(242,236,224,.08);border-radius:10px;
+  color:var(--bone);font-family:'Outfit',sans-serif;
+  font-size:.8rem;font-weight:600;cursor:none;
+  transition:all .28s;display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.fp-btn .fp-btn-label { font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;opacity:.4; }
+.fp-btn:hover,.fp-btn.on { background:rgba(0,200,100,.1);border-color:rgba(0,200,100,.32);color:var(--acid); }
+.fp-btn.on .fp-btn-label { opacity:.85; }
+.fp-track { height:5px;background:rgba(255,255,255,.05);border-radius:100px;overflow:hidden;margin-bottom:10px; }
+.fp-fill  { height:100%;border-radius:100px;transition:width 1s var(--ease),background 1s;width:95%; }
+.fp-ticks { display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.06em;color:rgba(242,236,224,.24);margin-bottom:18px; }
+.fp-result { display:flex;align-items:center;gap:16px;padding:16px;background:rgba(0,0,0,.2);border-radius:10px; }
+.fp-seal { width:48px;height:48px;border-radius:50%;flex-shrink:0;transition:all .8s var(--ease); }
+.fp-seal.green { background:radial-gradient(circle at 33% 33%,#80ff80,#00a040);box-shadow:0 0 22px rgba(0,220,80,.55); }
+.fp-seal.amber { background:radial-gradient(circle at 33% 33%,#ffe060,#c08010);box-shadow:0 0 22px rgba(220,180,0,.5); }
+.fp-seal.red   { background:radial-gradient(circle at 33% 33%,#ff7060,#c01010);box-shadow:0 0 22px rgba(220,60,40,.5); }
+.fp-text h4 { font-size:.95rem;font-weight:700;margin-bottom:4px; }
+.fp-text p  { font-size:.78rem;line-height:1.6;color:var(--slate2); }
+
+/* ═══════════════════════════════════════
+   FRESHNESS DEMO — FULL WIDTH SECTION
+═══════════════════════════════════════ */
+#fresh-demo {
+  background:var(--void);
+  padding:0;
+  position:relative;
+  overflow:hidden;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+#fresh-demo::before {
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%,rgba(0,0,0,.0) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+
+.fd-ambient {
+  position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  transition:all 1.4s var(--ease);
+}
+.fd-ambient-orb {
+  position:absolute;border-radius:50%;filter:blur(120px);
+  transition:all 1.4s var(--ease);
+}
+.fd-orb-1 { width:800px;height:800px;top:-200px;left:-200px; }
+.fd-orb-2 { width:600px;height:600px;bottom:-100px;right:-100px; }
+
+.fd-header {
+  text-align:center;padding:100px clamp(28px,6vw,96px) 60px;
+  position:relative;z-index:2;
+}
+.fd-eyebrow {
+  display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px;
+}
+.fd-eyebrow-line { width:36px;height:1px;background:var(--acid);flex-shrink:0; }
+.fd-eyebrow span { font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--acid); }
+.fd-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,5vw,5.5rem);
+  font-weight:400;line-height:1;letter-spacing:-.04em;margin-bottom:20px;
+}
+.fd-title strong { font-weight:900; }
+.fd-title em { font-style:italic;color:var(--acid); }
+.fd-sub { font-size:1rem;line-height:1.85;color:var(--slate);max-width:560px;margin:0 auto; }
+
+.fd-stage {
+  flex:1;display:grid;grid-template-columns:1fr 520px 1fr;
+  gap:0;align-items:center;
+  padding:40px clamp(28px,6vw,96px) 100px;
+  position:relative;z-index:2;
+}
+
+/* Left info panel */
+.fd-info {
+  padding-right:48px;
+  display:flex;flex-direction:column;gap:0;
+}
+.fd-state-display {
+  margin-bottom:40px;
+}
+.fd-state-tag {
+  font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;
+  margin-bottom:16px;transition:color 1s;
+}
+.fd-state-tag.red   { color:#ff6050; }
+.fd-state-tag.amber { color:#ffcc30; }
+.fd-state-tag.green { color:#40d060; }
+.fd-state-name {
+  font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.5rem);
+  font-weight:700;line-height:1.05;margin-bottom:16px;
+  transition:color 1s;
+}
+.fd-state-name.red   { color:#ff6050; }
+.fd-state-name.amber { color:#ffcc30; }
+.fd-state-name.green { color:#40d060; }
+.fd-state-desc {
+  font-size:.92rem;line-height:1.85;color:var(--slate);
+  max-width:340px;transition:opacity .6s;
+}
+
+/* Oxidation meter */
+.fd-meter-wrap { margin-bottom:36px; }
+.fd-meter-label { font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,224,.28);margin-bottom:12px; }
+.fd-meter-track { height:6px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden;margin-bottom:8px; }
+.fd-meter-fill { height:100%;border-radius:100px;transition:width 1.2s var(--ease),background 1.2s; }
+.fd-meter-ticks { display:flex;justify-content:space-between; }
+.fd-meter-tick { font-family:'Space Mono',monospace;font-size:.44rem;letter-spacing:.06em;color:rgba(242,236,224,.2); }
+
+/* Anthocyanin science box */
+.fd-science {
+  background:rgba(8,14,10,.6);border:1px solid var(--border);border-radius:14px;
+  padding:22px 24px;
+}
+.fd-science-title { font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acid);margin-bottom:12px; }
+.fd-science p { font-size:.78rem;line-height:1.72;color:rgba(242,236,224,.45); }
+
+/* Center - big package visual */
+.fd-pkg-center {
+  display:flex;flex-direction:column;align-items:center;gap:40px;
+}
+
+/* Giant package */
+.fd-pkg-3d {
+  width:280px;height:380px;position:relative;
+  transform-style:preserve-3d;perspective:1200px;
+  animation:fdFloat 8s ease-in-out infinite;
+  transform:rotateY(-12deg) rotateX(5deg);
+}
+@keyframes fdFloat {
+  0%,100%{transform:rotateY(-12deg) rotateX(5deg) translateY(0);}
+  50%{transform:rotateY(-14deg) rotateX(3deg) translateY(-20px);}
+}
+.fd-pkg-face {
+  position:absolute;inset:0;
+  background:linear-gradient(165deg,#c8e0c0 0%,#a0c888 40%,#7ab050 80%,#5a9038 100%);
+  border-radius:22px;
+  box-shadow:0 60px 130px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.4);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:36px 28px 28px;overflow:hidden;
+}
+.fd-pkg-face::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:48%;
+  background:linear-gradient(to bottom,rgba(255,255,255,.2),transparent);border-radius:22px 22px 0 0;
+}
+.fd-pkg-face::after {
+  content:'';position:absolute;inset:0;border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.08) 0%,transparent 50%,rgba(0,0,0,.14) 100%);
+}
+.fd-pkg-side {
+  position:absolute;top:8px;right:-30px;bottom:8px;width:34px;
+  background:linear-gradient(to right,#4a7830,#3a6028);
+  border-radius:0 12px 12px 0;
+  box-shadow:16px 24px 60px rgba(0,0,0,.55);
+}
+.fd-pkg-brand {
+  font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;
+  color:#183320;letter-spacing:-.02em;position:relative;z-index:2;text-align:center;
+}
+.fd-pkg-brand em { font-style:italic;font-weight:400; }
+.fd-pkg-sub { font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(24,51,32,.55);font-family:'Space Mono',monospace;position:relative;z-index:2;margin-top:4px; }
+
+/* Big freshness seal on package */
+.fd-pkg-seal {
+  width:110px;height:110px;border-radius:50%;position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;
+  transition:all 1.2s var(--ease);
+}
+.fd-pkg-seal.red {
+  background:radial-gradient(circle at 35% 35%,#ff8070,#c01010);
+  box-shadow:0 0 40px rgba(220,40,20,.9),0 0 90px rgba(200,20,0,.5),inset 0 2px 0 rgba(255,255,255,.3);
+}
+.fd-pkg-seal.amber {
+  background:radial-gradient(circle at 35% 35%,#ffe080,#c08010);
+  box-shadow:0 0 40px rgba(220,180,0,.9),0 0 90px rgba(200,160,0,.45),inset 0 2px 0 rgba(255,255,255,.3);
+}
+.fd-pkg-seal.green {
+  background:radial-gradient(circle at 35% 35%,#70e880,#008030);
+  box-shadow:0 0 40px rgba(0,200,80,.8),0 0 90px rgba(0,180,60,.4),inset 0 2px 0 rgba(255,255,255,.3);
+}
+.fd-pkg-seal-inner { width:60%;height:60%;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px); }
+.fd-pkg-seal-label {
+  font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;
+  color:#183320;position:relative;z-index:2;
+  background:rgba(255,255,255,.32);border-radius:100px;padding:4px 14px;
+}
+.fd-pkg-cert {
+  display:flex;align-items:center;gap:6px;
+  background:rgba(24,51,32,.28);border:1px solid rgba(24,51,32,.38);
+  border-radius:100px;padding:5px 12px;position:relative;z-index:2;
+}
+.fd-pkg-cert span { font-size:.46rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(24,51,32,.7);font-family:'Space Mono',monospace; }
+.fd-pkg-cert-dot { width:5px;height:5px;border-radius:50%;background:#183320;opacity:.6; }
+.fd-pkg-shadow {
+  position:absolute;bottom:-38px;left:50%;transform:translateX(-50%);
+  width:200px;height:24px;background:rgba(0,0,0,.5);filter:blur(26px);border-radius:50%;
+  animation:shadowPulse 8s ease-in-out infinite;
+}
+
+/* Right controls */
+.fd-controls { padding-left:48px; }
+.fd-controls-label { font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(242,236,224,.26);margin-bottom:22px; }
+
+.fd-btns {
+  display:flex;flex-direction:column;gap:14px;margin-bottom:44px;
+}
+.fd-btn {
+  width:100%;padding:22px 28px;background:rgba(8,14,10,.7);
+  border:1px solid rgba(242,236,224,.08);border-radius:14px;
+  color:var(--bone);font-family:'Outfit',sans-serif;cursor:none;
+  transition:all .35s var(--ease);display:flex;align-items:center;gap:18px;
+  text-align:left;position:relative;overflow:hidden;
+}
+.fd-btn::before { content:'';position:absolute;inset:0;opacity:0;transition:opacity .35s; }
+.fd-btn.fd-red::before   { background:radial-gradient(ellipse at 0% 50%,rgba(200,30,10,.15),transparent); }
+.fd-btn.fd-amber::before { background:radial-gradient(ellipse at 0% 50%,rgba(200,160,0,.12),transparent); }
+.fd-btn.fd-green::before { background:radial-gradient(ellipse at 0% 50%,rgba(0,160,60,.1),transparent); }
+.fd-btn:hover::before,.fd-btn.on::before { opacity:1; }
+.fd-btn.fd-red.on   { border-color:rgba(200,50,30,.5);box-shadow:0 0 30px rgba(200,30,10,.15); }
+.fd-btn.fd-amber.on { border-color:rgba(200,160,0,.45);box-shadow:0 0 30px rgba(200,160,0,.12); }
+.fd-btn.fd-green.on { border-color:rgba(0,160,60,.4);box-shadow:0 0 30px rgba(0,160,60,.1); }
+
+.fd-btn-dot {
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  transition:box-shadow .6s;
+}
+.fd-btn.fd-red   .fd-btn-dot { background:radial-gradient(circle at 35% 35%,#ff8070,#c01010); }
+.fd-btn.fd-red.on .fd-btn-dot { box-shadow:0 0 16px rgba(220,40,20,.8); }
+.fd-btn.fd-amber .fd-btn-dot { background:radial-gradient(circle at 35% 35%,#ffe080,#c08010); }
+.fd-btn.fd-amber.on .fd-btn-dot { box-shadow:0 0 16px rgba(220,180,0,.8); }
+.fd-btn.fd-green .fd-btn-dot { background:radial-gradient(circle at 35% 35%,#70e880,#008030); }
+.fd-btn.fd-green.on .fd-btn-dot { box-shadow:0 0 16px rgba(0,200,60,.7); }
+
+.fd-btn-text { flex:1; }
+.fd-btn-name { font-size:1rem;font-weight:700;margin-bottom:3px; }
+.fd-btn-sub  { font-size:.72rem;color:var(--slate2);line-height:1.4; }
+
+.fd-days-indicator {
+  background:rgba(8,14,10,.6);border:1px solid var(--border);border-radius:14px;
+  padding:22px 24px;
+}
+.fd-days-title { font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,236,224,.28);margin-bottom:14px; }
+.fd-days-bar { display:flex;gap:4px;margin-bottom:10px; }
+.fd-day-seg {
+  flex:1;height:8px;border-radius:2px;
+  transition:background .8s,opacity .8s;
+}
+.fd-days-labels { display:flex;justify-content:space-between; }
+.fd-days-labels span { font-family:'Space Mono',monospace;font-size:.44rem;color:rgba(242,236,224,.22); }
+
+/* ═══════════════════════════════════════
+   COOPERATIVA
+═══════════════════════════════════════ */
+#cooperativa { background:var(--bone);color:#080e0a; }
+#cooperativa .eyebrow-line { background:#183320; }
+#cooperativa .eyebrow span { color:#183320; }
+#cooperativa .s-title em { color:#1a7040; }
+#cooperativa .s-body { color:rgba(8,14,10,.5); }
+
+.coop-grid { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:80px; }
+
+.cmp-card { border-radius:18px;overflow:hidden;box-shadow:0 56px 130px rgba(0,0,0,.12); }
+.cmp-head { display:grid;grid-template-columns:1.8fr 1fr 1fr;background:#080e0a;color:var(--bone);padding:20px 30px; }
+.cmp-head span { font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;opacity:.36; }
+.cmp-head .after { color:var(--acid);opacity:1;font-weight:700; }
+.cmp-row { display:grid;grid-template-columns:1.8fr 1fr 1fr;padding:17px 30px;border-bottom:1px solid rgba(0,0,0,.05);background:#fff;transition:background .2s; }
+.cmp-row:last-child { border:none; }
+.cmp-row:hover { background:rgba(0,100,40,.04); }
+.cmp-lbl { font-size:.84rem;font-weight:600;color:#080e0a; }
+.cmp-bef { font-size:.8rem;color:#c03020; }
+.cmp-aft { font-size:.8rem;color:#1a7040;font-weight:700; }
+
+.ben-list { display:flex;flex-direction:column;gap:14px; }
+.ben {
+  display:flex;gap:18px;padding:22px;
+  border:1px solid rgba(0,100,40,.09);border-radius:14px;
+  background:#fff;box-shadow:0 3px 16px rgba(0,0,0,.04);
+  transition:all .3s var(--ease);
+}
+.ben:hover { border-color:rgba(0,100,40,.25);transform:translateX(6px);box-shadow:0 8px 30px rgba(0,0,0,.08); }
+.ben-ico { width:44px;height:44px;border-radius:10px;background:rgba(0,100,40,.1);flex-shrink:0;display:flex;align-items:center;justify-content:center; }
+.ben-ico svg { width:20px;height:20px;stroke:#1a7040;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round; }
+.ben h4 { font-size:.9rem;font-weight:700;color:#080e0a;margin-bottom:5px; }
+.ben p  { font-size:.78rem;line-height:1.68;color:rgba(8,14,10,.5); }
+
+/* ═══════════════════════════════════════
+   NUMERI
+═══════════════════════════════════════ */
+#numeri { background:var(--moss);padding:100px 0;position:relative;overflow:hidden; }
+#numeri::before {
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 20% 50%,rgba(0,200,100,.1),transparent),
+             radial-gradient(ellipse 60% 80% at 80% 50%,rgba(110,255,140,.06),transparent);
+}
+.num-inner { padding:0 clamp(28px,6vw,96px);position:relative;z-index:1; }
+.num-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:56px;border-radius:18px;overflow:hidden; }
+.n-card {
+  background:rgba(0,0,0,.22);padding:56px 32px;text-align:center;
+  transition:background .3s;position:relative;overflow:hidden;
+}
+.n-card::before { content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(0,200,100,.4),transparent); }
+.n-card::after  { content:'';position:absolute;inset:0;background:rgba(0,200,100,.07);transform:translateY(101%);transition:transform .55s var(--ease); }
+.n-card:hover::after { transform:none; }
+.n-val { font-family:'Playfair Display',serif;font-size:4.2rem;font-weight:900;line-height:1;color:var(--acid2);margin-bottom:10px;position:relative;z-index:1; }
+.n-unit { font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,224,.34);margin-bottom:12px;position:relative;z-index:1; }
+.n-desc { font-size:.8rem;line-height:1.7;opacity:.6;position:relative;z-index:1; }
+
+/* ═══════════════════════════════════════
+   SETTORI / CNA
+═══════════════════════════════════════ */
+#settori { background:var(--bone);color:#080e0a; }
+#settori .eyebrow-line { background:#183320; }
+#settori .eyebrow span { color:#183320; }
+#settori .s-title { color:#080e0a; }
+#settori .s-title em { color:#1a7040; }
+#settori .s-body { color:rgba(8,14,10,.55); }
+#settori::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 30% 20%, rgba(0,100,30,.06),transparent),
+    radial-gradient(ellipse 50% 50% at 75% 75%, rgba(180,140,60,.04),transparent);
+  pointer-events:none;
+}
+.settori-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:72px; }
+.settore-card {
+  border:1px solid rgba(0,80,30,.1);border-radius:16px;padding:32px 26px;
+  background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.05);
+  transition:all .4s var(--ease);position:relative;overflow:hidden;
+}
+.settore-card::after { content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,#183320,#1a7040);transform:scaleX(0);transition:transform .45s var(--ease);transform-origin:left; }
+.settore-card:hover { border-color:rgba(0,80,30,.28);transform:translateY(-8px);box-shadow:0 30px 70px rgba(0,0,0,.1); }
+.settore-card:hover::after { transform:scaleX(1); }
+.settore-ico { width:48px;height:48px;border-radius:12px;background:rgba(0,80,30,.08);border:1px solid rgba(0,80,30,.15);display:flex;align-items:center;justify-content:center;margin-bottom:18px; }
+.settore-ico svg { width:22px;height:22px;stroke:#1a7040;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round; }
+.settore-card h3 { font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:10px;line-height:1.25;color:#080e0a; }
+.settore-card p  { font-size:.78rem;line-height:1.72;color:rgba(8,14,10,.55); }
+.settore-tag { display:inline-flex;align-items:center;gap:5px;background:rgba(0,80,30,.06);border:1px solid rgba(0,80,30,.15);border-radius:100px;padding:3px 9px;margin-top:12px;font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.1em;color:#1a7040; }
+
+/* ═══════════════════════════════════════
+   ECONOMIA
+═══════════════════════════════════════ */
+#economia { background:var(--void); }
+.piani { display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:80px; }
+.piano {
+  border:1px solid var(--slate3);border-radius:18px;padding:48px 38px;
+  background:rgba(8,14,10,.55);transition:all .45s var(--ease);
+  position:relative;overflow:hidden;
+}
+.piano::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,200,100,.1),transparent);opacity:0;transition:opacity .4s; }
+.piano::after  { content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--moss),var(--acid));transform:scaleX(0);transition:transform .5s var(--ease);transform-origin:left; }
+.piano:hover { border-color:var(--border2);transform:translateY(-12px);box-shadow:0 44px 88px rgba(0,0,0,.48); }
+.piano:hover::before { opacity:1; }
+.piano:hover::after  { transform:scaleX(1); }
+.piano.feat { border-color:var(--border2);background:rgba(0,30,12,.18); }
+.piano.feat::after { transform:scaleX(1); }
+.piano-bdg { position:absolute;top:20px;right:20px;background:var(--acid);color:var(--void);font-family:'Outfit',sans-serif;font-size:.54rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:100px; }
+.piano-name { font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:12px; }
+.piano-price { font-family:'Playfair Display',serif;font-size:3.8rem;font-weight:900;color:var(--acid);line-height:1;margin-bottom:5px;position:relative;z-index:1; }
+.piano-price span { font-size:1.5rem; }
+.piano-period { font-size:.68rem;color:var(--slate2);margin-bottom:30px;position:relative;z-index:1; }
+.piano-div { height:1px;background:var(--slate3);margin-bottom:24px;position:relative;z-index:1; }
+.piano-feats { list-style:none;margin-bottom:36px;position:relative;z-index:1; }
+.piano-feats li {
+  font-size:.84rem;padding:10px 0;
+  border-bottom:1px solid rgba(242,236,224,.05);
+  display:flex;align-items:center;gap:12px;color:rgba(242,236,224,.7);
+}
+.piano-feats li::before {
+  content:'';width:18px;height:18px;border-radius:50%;flex-shrink:0;
+  background:rgba(0,200,100,.1);border:1.5px solid rgba(0,200,100,.38);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5l2.5 2.5L8 3' stroke='%2300c864' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:10px;
+}
+.btn-piano {
+  display:block;text-align:center;padding:15px;
+  border-radius:6px;font-family:'Outfit',sans-serif;font-size:.74rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:none;
+  transition:all .28s var(--ease);border:none;position:relative;z-index:1;
+}
+.bp-out { border:1px solid rgba(0,200,100,.3);color:var(--acid); }
+.bp-out:hover { background:rgba(0,200,100,.1); }
+.bp-sol { background:var(--acid);color:var(--void); }
+.bp-sol:hover { background:var(--acid2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,200,100,.3); }
+
+/* COGS table */
+.cogs-b { margin-top:60px;padding:48px;border:1px solid var(--border);border-radius:18px;background:rgba(8,14,10,.6);position:relative;overflow:hidden; }
+.cogs-b::before { content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--acid),transparent);opacity:.3; }
+.cogs-title { font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--acid);margin-bottom:32px; }
+.cogs-g { display:grid;grid-template-columns:repeat(6,1fr);gap:10px; }
+.cogs-i { text-align:center;padding:22px 10px;border:1px solid var(--slate3);border-radius:10px;transition:all .3s; }
+.cogs-i:hover { border-color:var(--border);background:rgba(0,200,100,.05); }
+.cogs-i.tot { border-color:rgba(0,200,100,.26);background:rgba(0,200,100,.05); }
+.cogs-i.mrg { border-color:rgba(0,220,80,.26);background:rgba(0,220,80,.05); }
+.cogs-v { font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--acid);line-height:1;margin-bottom:8px; }
+.cogs-i.mrg .cogs-v { font-size:2.2rem;color:#50ee80; }
+.cogs-l { font-size:.58rem;color:var(--slate2);line-height:1.45; }
+
+/* ═══════════════════════════════════════
+   IMPATTO
+═══════════════════════════════════════ */
+#impatto { background:linear-gradient(145deg,#040a06 0%,var(--void2) 100%); }
+.imp-grid { display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:80px; }
+.imp-b {
+  border-radius:18px;padding:52px 46px;border:1px solid;
+  position:relative;overflow:hidden;
+  transition:transform .4s var(--ease),box-shadow .4s;
+}
+.imp-b:hover { transform:translateY(-8px);box-shadow:0 48px 100px rgba(0,0,0,.52); }
+.imp-b.gr { border-color:rgba(0,200,100,.18);background:radial-gradient(ellipse 80% 60% at 30% 30%,rgba(0,100,40,.3),transparent); }
+.imp-b.gd { border-color:rgba(0,200,100,.18);background:radial-gradient(ellipse 80% 60% at 70% 30%,rgba(0,100,40,.3),transparent); }
+.imp-b h3 { font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:700;margin-bottom:28px; }
+.imp-big { font-family:'Playfair Display',serif;font-size:5.5rem;font-weight:900;line-height:1;margin-bottom:6px; }
+.imp-b.gr .imp-big { color:var(--acid); }
+.imp-b.gd .imp-big { color:var(--acid); }
+.imp-sub { font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.12em;color:var(--slate2);margin-bottom:32px; }
+.imp-list { display:flex;flex-direction:column;gap:16px; }
+.imp-item { display:flex;gap:14px; }
+.imp-dot { width:5px;height:5px;border-radius:50%;margin-top:8px;flex-shrink:0; }
+.imp-b.gr .imp-dot { background:var(--acid); }
+.imp-b.gd .imp-dot { background:var(--acid); }
+.imp-item p { font-size:.86rem;line-height:1.78;color:rgba(242,236,224,.58); }
+
+/* ═══════════════════════════════════════
+   NORMATIVA
+═══════════════════════════════════════ */
+#normativa { background:var(--bone);color:#080e0a; }
+#normativa .eyebrow-line { background:#183320; }
+#normativa .eyebrow span { color:#183320; }
+#normativa .s-title em { color:#1a7040; }
+#normativa .s-body { color:rgba(8,14,10,.5); }
+
+.norm-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:72px; }
+.norm-card {
+  border:1px solid rgba(0,100,40,.1);border-radius:16px;padding:32px 28px;
+  background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.05);
+  transition:all .38s var(--ease);position:relative;overflow:hidden;
+}
+.norm-card::after { content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,#183320,#1a7040);transform:scaleX(0);transition:transform .45s var(--ease);transform-origin:left; }
+.norm-card:hover { border-color:rgba(0,100,40,.28);transform:translateY(-8px);box-shadow:0 30px 70px rgba(0,0,0,.1); }
+.norm-card:hover::after { transform:scaleX(1); }
+.norm-tag { font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:#1a7040;margin-bottom:12px; }
+.norm-card h3 { font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:#080e0a;margin-bottom:12px;line-height:1.25; }
+.norm-card p  { font-size:.8rem;line-height:1.75;color:rgba(8,14,10,.5); }
+.norm-solve { font-size:.8rem;line-height:1.7;color:#1a7040;margin-top:14px;font-weight:600; }
+
+/* ═══════════════════════════════════════
+   APP STRIP
+═══════════════════════════════════════ */
+#app-strip {
+  background:linear-gradient(135deg,rgba(8,14,10,.98) 0%,rgba(13,26,16,.98) 100%);
+  padding:80px clamp(28px,6vw,96px);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+#app-strip::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 150% at 70% 50%,rgba(0,200,100,.07),transparent); }
+.app-strip-inner { display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;position:relative;z-index:1; }
+.app-strip-tag { font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;color:var(--acid);margin-bottom:14px;display:flex;align-items:center;gap:10px; }
+.app-tag-dot { width:7px;height:7px;border-radius:50%;background:var(--acid);animation:sealPulse 2s infinite; }
+.app-strip-title { font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.4rem);font-weight:400;line-height:1.05; }
+.app-strip-title strong { font-weight:900; }
+.app-strip-title em { color:var(--acid);font-style:italic; }
+.app-strip-sub { font-size:.9rem;line-height:1.8;color:var(--slate);margin-top:16px;max-width:500px; }
+.app-strip-cta { flex-shrink:0;text-align:center; }
+.app-notify-btn {
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;border:1px solid rgba(110,255,140,.38);color:var(--acid);
+  padding:16px 36px;border-radius:2px;cursor:none;
+  font-family:'Outfit',sans-serif;font-size:.76rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;
+  transition:all .3s var(--ease);position:relative;overflow:hidden;
+}
+.app-notify-btn::before { content:'';position:absolute;inset:0;background:var(--acid);transform:translateX(-101%);transition:transform .3s var(--ease); }
+.app-notify-btn:hover { color:var(--void); }
+.app-notify-btn:hover::before { transform:none; }
+.app-notify-btn span { position:relative;z-index:1; }
+.app-chips { display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center; }
+.app-chip { font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,236,224,.3);background:rgba(242,236,224,.05);border:1px solid rgba(242,236,224,.08);border-radius:100px;padding:4px 10px; }
+
+
+/* ═══════════════════════════════════════
+   COSA FACCIAMO — B2B / B2C MISSION
+═══════════════════════════════════════ */
+#cosa-facciamo {
+  background: var(--void2);
+  position: relative; overflow: hidden;
+}
+#cosa-facciamo::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 60% 80% at 80% 20%, rgba(0,200,100,.06),transparent),
+              radial-gradient(ellipse 50% 60% at 10% 80%, rgba(0,200,100,.04),transparent);
+  pointer-events:none;
+}
+.mission-split {
+  display: grid; grid-template-columns: 1fr 1px 1fr; gap: 0; margin-top: 80px;
+  border: 1px solid var(--border); border-radius: 24px; overflow: hidden;
+}
+.mission-divider { background: var(--border); }
+.mission-col {
+  padding: 56px 52px; position: relative;
+}
+.mission-col::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(to right, var(--moss), var(--acid));
+  transform:scaleX(0); transition: transform .6s var(--ease); transform-origin:left;
+}
+.mission-col:hover::before { transform:scaleX(1); }
+.mission-col-tag {
+  display: inline-flex; align-items:center; gap:10px;
+  background: rgba(0,200,100,.1); border:1px solid rgba(0,200,100,.22);
+  border-radius:100px; padding:6px 16px; margin-bottom:28px;
+}
+.mission-col-tag span { font-family:'Space Mono',monospace; font-size:.58rem; letter-spacing:.2em; text-transform:uppercase; color:var(--acid); }
+.mission-col-dot { width:6px; height:6px; border-radius:50%; background:var(--acid); animation:sealPulse 2.5s infinite; }
+.mission-col h3 { font-family:'Playfair Display',serif; font-size:clamp(1.5rem,2.5vw,2.2rem); font-weight:700; margin-bottom:8px; line-height:1.1; }
+.mission-col .m-sub { font-size:.85rem; line-height:1.7; color:var(--slate2); margin-bottom:36px; }
+.mission-items { display:flex; flex-direction:column; gap:0; }
+.mission-item {
+  display:flex; align-items:flex-start; gap:18px; padding:18px 0;
+  border-bottom:1px solid rgba(242,236,224,.05);
+  transition: all .3s var(--ease);
+}
+.mission-item:last-child { border-bottom:none; }
+.mission-item:hover { padding-left: 8px; }
+.m-item-ico {
+  width:40px; height:40px; border-radius:10px; flex-shrink:0;
+  background:rgba(0,200,100,.08); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  margin-top:2px; transition:all .3s;
+}
+.mission-item:hover .m-item-ico { background:rgba(0,200,100,.16); border-color:var(--border2); transform:scale(1.08); }
+.m-item-ico svg { width:18px; height:18px; stroke:var(--acid); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.m-item-txt h4 { font-size:.92rem; font-weight:700; margin-bottom:4px; }
+.m-item-txt p  { font-size:.78rem; line-height:1.68; color:var(--slate2); }
+
+/* ═══════════════════════════════════════
+   CNA PARTNERSHIP SECTION
+═══════════════════════════════════════ */
+#cna-partnership {
+  background: var(--void);
+  position: relative; overflow:hidden;
+}
+#cna-partnership::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,200,100,.04), transparent);
+  pointer-events:none;
+}
+.cna-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:80px;
+}
+.cna-card {
+  border-radius:22px; padding:52px 48px;
+  border:1px solid var(--border); position:relative; overflow:hidden;
+  transition: all .45s var(--ease);
+}
+.cna-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+  background:linear-gradient(to right, var(--moss), var(--acid));
+  transform:scaleX(0); transition:transform .5s var(--ease); transform-origin:left;
+}
+.cna-card:hover { border-color:var(--border2); transform:translateY(-10px); box-shadow:0 52px 110px rgba(0,0,0,.52); }
+.cna-card:hover::after { transform:scaleX(1); }
+.cna-card-bg {
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 20% 20%, rgba(0,200,100,.07), transparent);
+  opacity:0; transition:opacity .45s;
+}
+.cna-card:hover .cna-card-bg { opacity:1; }
+.cna-card-header { display:flex; align-items:center; gap:16px; margin-bottom:12px; position:relative; z-index:1; }
+.cna-arrow {
+  font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--acid); line-height:1;
+  font-weight:400; flex-shrink:0;
+}
+.cna-card-label { font-family:'Space Mono',monospace; font-size:.56rem; letter-spacing:.24em; text-transform:uppercase; color:var(--acid); }
+.cna-card h3 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,2.8vw,2.5rem); font-weight:700; margin-bottom:8px; line-height:1.05; position:relative;z-index:1; }
+.cna-card .cna-desc { font-size:.88rem; line-height:1.8; color:var(--slate); margin-bottom:36px; position:relative;z-index:1; }
+.cna-items { display:flex; flex-direction:column; gap:14px; position:relative;z-index:1; }
+.cna-item {
+  display:flex; gap:14px; padding:16px 18px; border-radius:12px;
+  background:rgba(255,255,255,.03); border:1px solid rgba(242,236,224,.06);
+  transition:all .3s var(--ease);
+}
+.cna-item:hover { background:rgba(0,200,100,.06); border-color:var(--border); transform:translateX(6px); }
+.cna-item-ico { flex-shrink:0; margin-top:2px; }
+.cna-item-ico svg { width:16px; height:16px; stroke:var(--acid); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.cna-item p { font-size:.82rem; line-height:1.65; color:rgba(242,236,224,.62); }
+.cna-stat-row { display:flex; gap:16px; margin-top:32px; position:relative;z-index:1; }
+.cna-stat { background:rgba(0,200,100,.08); border:1px solid var(--border); border-radius:12px; padding:16px 20px; flex:1; }
+.cna-stat-v { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--acid); line-height:1; margin-bottom:4px; }
+.cna-stat-l { font-size:.58rem; letter-spacing:.1em; text-transform:uppercase; color:var(--slate2); }
+
+/* Wheel diagram for CNA categories */
+.cna-wheel-wrap {
+  margin-top:72px; display:flex; align-items:center; justify-content:center; gap:60px;
+}
+.cna-categories {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:480px;
+}
+.cna-cat {
+  display:flex; flex-direction:column; align-items:center; gap:8px; padding:18px 12px;
+  border:1px solid var(--border); border-radius:14px; text-align:center;
+  background:rgba(8,14,10,.7); transition:all .3s var(--ease);
+}
+.cna-cat:hover { border-color:var(--border2); background:rgba(0,200,100,.08); transform:translateY(-4px); }
+.cna-cat-ico { width:36px; height:36px; border-radius:8px; background:rgba(0,200,100,.1); display:flex; align-items:center; justify-content:center; }
+.cna-cat-ico svg { width:18px; height:18px; stroke:var(--acid); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.cna-cat-name { font-size:.66rem; letter-spacing:.06em; color:var(--slate); line-height:1.4; font-weight:600; }
+
+/* ═══════════════════════════════════════
+   RECYCLE STATION — PREMIUM REDESIGN
+═══════════════════════════════════════ */
+#recycle-station {
+  background: var(--void2); position:relative; overflow:hidden;
+}
+#recycle-station::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 45% 60% at 85% 30%, rgba(0,200,100,.07), transparent),
+    radial-gradient(ellipse 40% 50% at 15% 70%, rgba(0,200,100,.04), transparent);
+  pointer-events:none;
+}
+.rs-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; margin-top:80px; }
+
+/* ── RECYCLE STATION: FLIP CARD SYSTEM ── */
+.rs-visual { position:relative; display:flex; flex-direction:column; align-items:center; gap:28px; }
+
+.rs-view-tabs {
+  display: flex; gap: 6px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: 100px; padding: 4px;
+  position: relative; z-index: 10;
+}
+.rs-tab {
+  padding: 8px 22px; border-radius: 100px;
+  font-family: 'Space Mono', monospace;
+  font-size: .52rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--slate2); background: transparent; border: none;
+  cursor: none; transition: all .3s var(--ease);
+}
+.rs-tab.active { background: var(--acid); color: var(--void); font-weight: 700; }
+.rs-tab:not(.active):hover { color: var(--bone); }
+
+.rs-flip-outer {
+  position: relative; width: 420px; height: 420px;
+  perspective: 1200px;
+}
+.rs-flip-glow {
+  position: absolute; width: 420px; height: 300px;
+  background: radial-gradient(ellipse, rgba(0,200,100,.14) 0%, transparent 70%);
+  filter: blur(60px); border-radius: 50%;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none;
+  animation: cardFloat 11s ease-in-out infinite;
+}
+.rs-flip-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .75s cubic-bezier(.25,.8,.25,1);
+}
+.rs-flip-outer.flipped .rs-flip-inner { transform: rotateY(180deg); }
+
+.rs-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 22px; overflow: hidden;
+}
+.rs-face-back { transform: rotateY(180deg); }
+
+/* FACE FRONT: Photo */
+.rs-photo-frame {
+  width: 100%; height: 100%; position: relative;
+  box-shadow: 0 40px 90px rgba(0,0,0,.7), 0 0 0 1px rgba(0,200,100,.15),
+              inset 0 1px 0 rgba(255,255,255,.07);
+}
+.rs-photo-img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: center center;
+  filter: saturate(1.1) contrast(1.05);
+  transition: transform .6s var(--ease);
+}
+.rs-photo-frame:hover .rs-photo-img { transform: scale(1.04); }
+.rs-photo-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(5,9,7,.72) 0%, rgba(5,9,7,.2) 45%, transparent 70%);
+  pointer-events: none;
+}
+.rs-photo-frame .rs-notif { position: absolute; top: 20px; right: -10px; z-index: 10; }
+.rs-photo-frame .rs-scan-badge { position: absolute; bottom: 18px; left: 18px; z-index: 10; }
+
+/* FACE BACK: Loyalty Card Scene */
+.rs-card-scene {
+  width: 100%; height: 100%; position: relative;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0,40,20,.9), rgba(5,9,7,.98));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px 20px;
+  box-shadow: 0 40px 90px rgba(0,0,0,.7), 0 0 0 1px rgba(0,200,100,.15);
+}
+.rs-card-glow {
+  position: absolute; width: 320px; height: 200px;
+  background: radial-gradient(ellipse, rgba(0,200,100,.22) 0%, transparent 70%);
+  filter: blur(40px); border-radius: 50%;
+  top: 40%; left: 50%; transform: translate(-50%,-50%);
+  animation: cardFloat 9s ease-in-out infinite; animation-delay:.4s;
+  pointer-events: none;
+}
+.rs-card {
+  width: 320px; height: 198px; border-radius: 18px; position: relative; flex-shrink: 0;
+  background: linear-gradient(135deg, #0d2214 0%, #153a1e 45%, #1c4e28 100%);
+  box-shadow: 0 28px 64px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08),
+              inset 0 1px 0 rgba(255,255,255,.12);
+  transform: perspective(900px) rotateX(6deg) rotateY(-8deg);
+  animation: cardFloat 9s ease-in-out infinite;
+  z-index: 3; transition: transform .6s var(--ease);
+}
+.rs-card:hover { transform: perspective(900px) rotateX(2deg) rotateY(-2deg); }
+@keyframes cardFloat {
+  0%,100% { transform: perspective(900px) rotateX(6deg) rotateY(-8deg) translateY(0); }
+  50%      { transform: perspective(900px) rotateX(4deg) rotateY(-10deg) translateY(-12px); }
+}
+.rs-card::before {
+  content:''; position:absolute; inset:0; border-radius:18px;
+  background: radial-gradient(ellipse 80% 60% at 20% 30%, rgba(110,255,140,.1), transparent),
+              radial-gradient(ellipse 60% 80% at 80% 80%, rgba(0,200,100,.06), transparent);
+}
+.rs-card::after {
+  content:''; position:absolute; inset:0; border-radius:18px;
+  background: linear-gradient(135deg, rgba(255,255,255,.07) 0%, transparent 50%, rgba(0,0,0,.12) 100%);
+}
+.rs-card-inner { position:relative; z-index:2; padding:24px 28px; height:100%; display:flex; flex-direction:column; justify-content:space-between; }
+.rs-card-top { display:flex; align-items:flex-start; justify-content:space-between; }
+.rs-card-logo { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:900; color:#6eff8c; letter-spacing:-.03em; line-height:1; }
+.rs-card-logo em { color:rgba(242,236,224,.7); font-style:italic; font-weight:400; }
+.rs-card-logo small { display:block; font-family:'Space Mono',monospace; font-size:.4rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(242,236,224,.3); font-weight:400; margin-top:3px; }
+.rs-card-chip { width:36px; height:26px; border-radius:5px; background: linear-gradient(135deg, #d4a830, #f0c850, #c89020); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 2px 6px rgba(0,0,0,.4); position:relative; overflow:hidden; }
+.rs-card-chip::before { content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:rgba(0,0,0,.15); }
+.rs-card-chip::after  { content:''; position:absolute; top:0; bottom:0; left:50%; width:1px; background:rgba(0,0,0,.15); }
+.rs-card-pts-label { font-family:'Space Mono',monospace; font-size:.44rem; letter-spacing:.22em; text-transform:uppercase; color:rgba(242,236,224,.3); margin-bottom:4px; }
+.rs-card-pts-value { font-family:'Playfair Display',serif; font-size:2.6rem; font-weight:900; color:#6eff8c; line-height:1; letter-spacing:-.03em; }
+.rs-card-pts-value span { font-size:1rem; color:rgba(110,255,140,.5); }
+.rs-card-bot { display:flex; align-items:flex-end; justify-content:space-between; }
+.rs-card-number { font-family:'Space Mono',monospace; font-size:.55rem; letter-spacing:.14em; color:rgba(242,236,224,.22); }
+.rs-card-name { font-family:'Outfit',sans-serif; font-size:.68rem; font-weight:600; color:rgba(242,236,224,.5); text-transform:uppercase; letter-spacing:.08em; }
+.rs-card-scene .rs-notif { position: absolute; top: 20px; right: -10px; z-index: 10; animation: notifBounce 4s ease-in-out infinite; }
+.rs-card-scene .rs-scan-badge { position: absolute; bottom: 28px; left: 10px; z-index: 10; animation: notifBounce 5s ease-in-out infinite; animation-delay:1.5s; }
+
+
+/* Points notification bubble */
+.rs-notif {
+  position:absolute; top:20px; right:-10px; z-index:10;
+  background: rgba(8,14,10,.96); border:1px solid var(--border2);
+  border-radius:14px; padding:12px 18px;
+  backdrop-filter:blur(20px);
+  box-shadow: 0 20px 50px rgba(0,0,0,.6);
+  animation: notifBounce 4s ease-in-out infinite;
+  white-space:nowrap;
+}
+@keyframes notifBounce {
+  0%,100% { transform:translateY(0) scale(1); }
+  50%      { transform:translateY(-8px) scale(1.02); }
+}
+.rs-notif-top { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.rs-notif-dot { width:8px; height:8px; border-radius:50%; background:var(--acid); box-shadow:0 0 10px var(--acid); animation:sealPulse 2s infinite; flex-shrink:0; }
+.rs-notif-label { font-family:'Space Mono',monospace; font-size:.5rem; letter-spacing:.18em; text-transform:uppercase; color:var(--acid); }
+.rs-notif-pts { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:900; color:var(--bone); line-height:1; }
+.rs-notif-pts em { color:var(--acid); font-style:normal; }
+.rs-notif-sub { font-size:.64rem; color:var(--slate2); margin-top:2px; }
+
+/* Scan badge */
+.rs-scan-badge {
+  position:absolute; bottom:10px; left:-20px; z-index:10;
+  background: rgba(8,14,10,.94); border:1px solid rgba(242,236,224,.1);
+  border-radius:100px; padding:10px 18px;
+  display:flex; align-items:center; gap:10px;
+  backdrop-filter:blur(20px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.5);
+  animation: notifBounce 5s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+.rs-scan-badge svg { width:16px; height:16px; stroke:var(--acid); fill:none; stroke-width:1.5; stroke-linecap:round; flex-shrink:0; }
+.rs-scan-txt { font-size:.68rem; color:var(--slate); }
+.rs-scan-txt strong { color:var(--bone); font-weight:700; }
+
+/* Material type pills */
+.rs-materials {
+  display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+}
+.rs-mat {
+  display:flex; align-items:center; gap:9px; padding:10px 18px;
+  border-radius:100px; border:1px solid;
+  font-size:.74rem; font-weight:600; letter-spacing:.02em;
+  transition:all .3s var(--ease);
+}
+.rs-mat:hover { transform:translateY(-3px); }
+.rs-mat-p { border-color:rgba(110,180,255,.3); color:#a8d4ff; background:rgba(110,180,255,.06); }
+.rs-mat-c { border-color:rgba(230,190,80,.3); color:#e8c860; background:rgba(230,190,80,.06); }
+.rs-mat-o { border-color:rgba(100,210,80,.3); color:#80d860; background:rgba(100,210,80,.06); }
+.rs-mat-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.rs-mat-p .rs-mat-dot { background:#88bbff; box-shadow:0 0 8px rgba(136,187,255,.6); }
+.rs-mat-c .rs-mat-dot { background:#e8c860; box-shadow:0 0 8px rgba(232,200,96,.6); }
+.rs-mat-o .rs-mat-dot { background:#80d860; box-shadow:0 0 8px rgba(128,216,96,.6); }
+.rs-mat-pts { font-family:'Space Mono',monospace; font-size:.5rem; letter-spacing:.12em; opacity:.6; margin-left:4px; }
+
+/* Info side */
+.rs-info { display:flex; flex-direction:column; gap:0; }
+.rs-how { display:flex; flex-direction:column; gap:16px; margin-bottom:40px; }
+.rs-step {
+  display:grid; grid-template-columns:48px 1fr; gap:20px; align-items:start;
+  padding:22px 24px; border-radius:16px;
+  border:1px solid rgba(242,236,224,.06); background:rgba(255,255,255,.02);
+  transition:all .35s var(--ease); position:relative; overflow:hidden;
+}
+.rs-step::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:linear-gradient(to bottom,transparent,var(--acid),transparent); transform:scaleY(0); transition:transform .4s var(--ease); }
+.rs-step:hover { background:rgba(0,200,100,.04); border-color:var(--border); transform:translateX(6px); }
+.rs-step:hover::before { transform:scaleY(1); }
+.rs-step-n {
+  width:42px; height:42px; border-radius:12px; flex-shrink:0;
+  background:rgba(0,200,100,.1); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:900; color:var(--acid);
+  transition:all .3s;
+}
+.rs-step:hover .rs-step-n { background:rgba(0,200,100,.18); border-color:var(--border2); }
+.rs-step-txt h4 { font-size:.92rem; font-weight:700; margin-bottom:5px; color:var(--bone); }
+.rs-step-txt p  { font-size:.78rem; line-height:1.68; color:var(--slate2); }
+
+/* Points summary bar */
+.rs-pts-bar {
+  padding:28px 32px; border-radius:16px;
+  background:linear-gradient(135deg, rgba(0,200,100,.08), rgba(0,200,100,.04));
+  border:1px solid var(--border2);
+  display:flex; align-items:center; gap:28px;
+}
+.rs-pts-bar-ico { flex-shrink:0; width:52px; height:52px; border-radius:14px; background:rgba(0,200,100,.12); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; }
+.rs-pts-bar-ico svg { width:24px; height:24px; stroke:var(--acid); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.rs-pts-bar-txt h4 { font-size:.92rem; font-weight:700; margin-bottom:3px; }
+.rs-pts-bar-txt p  { font-size:.78rem; line-height:1.6; color:var(--slate2); }
+.rs-pts-bar-val { margin-left:auto; text-align:right; flex-shrink:0; }
+.rs-pts-bar-val strong { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:var(--acid); display:block; line-height:1; }
+.rs-pts-bar-val span { font-family:'Space Mono',monospace; font-size:.46rem; letter-spacing:.14em; text-transform:uppercase; color:var(--slate2); }
+
+/* ═══════════════════════════════════════
+   SISTEMA DI SMALTIMENTO
+═══════════════════════════════════════ */
+#smaltimento {
+  background: var(--void); position:relative; overflow:hidden;
+}
+#smaltimento::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 50% 60% at 50% 50%, rgba(0,100,40,.08), transparent);
+  pointer-events:none;
+}
+.smalt-flow { margin-top:80px; display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+.smalt-stream {
+  border:1px solid var(--border); border-radius:20px; padding:44px 40px;
+  background:rgba(8,14,10,.7); position:relative; overflow:hidden;
+  transition:all .45s var(--ease);
+}
+.smalt-stream::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  transition:background .4s;
+}
+.smalt-stream.plastica::before { background:linear-gradient(to right,#2060c0,#60a0ff); }
+.smalt-stream.carta::before   { background:linear-gradient(to right,#c07020,#f0b050); }
+.smalt-stream:hover { border-color:var(--border2); transform:translateY(-8px); box-shadow:0 48px 100px rgba(0,0,0,.52); }
+.smalt-stream-header { display:flex; align-items:center; gap:16px; margin-bottom:28px; }
+.smalt-mat-ico {
+  width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+}
+.smalt-stream.plastica .smalt-mat-ico { background:rgba(100,160,255,.12); border:1px solid rgba(100,160,255,.25); }
+.smalt-stream.carta   .smalt-mat-ico { background:rgba(240,176,80,.12); border:1px solid rgba(240,176,80,.25); }
+.smalt-mat-ico svg { width:24px; height:24px; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.smalt-stream.plastica .smalt-mat-ico svg { stroke:#88bbff; }
+.smalt-stream.carta   .smalt-mat-ico svg { stroke:#f0b050; }
+.smalt-mat-name { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; line-height:1.1; }
+.smalt-arrow { font-size:.82rem; line-height:1.78; color:var(--slate); margin-bottom:28px; }
+.smalt-arrow strong { color:var(--bone); font-weight:700; }
+.smalt-outcomes { display:flex; flex-direction:column; gap:10px; margin-bottom:28px; }
+.smalt-outcome {
+  display:flex; align-items:center; gap:12px; padding:12px 16px;
+  border-radius:10px; border:1px solid rgba(242,236,224,.06); background:rgba(255,255,255,.02);
+  font-size:.8rem; color:var(--slate);
+  transition:all .3s;
+}
+.smalt-outcome:hover { background:rgba(0,200,100,.06); border-color:var(--border); }
+.smalt-outcome::before { content:'→'; color:var(--acid); flex-shrink:0; font-weight:700; }
+.smalt-partners { display:flex; gap:8px; flex-wrap:wrap; }
+.smalt-partner {
+  font-family:'Space Mono',monospace; font-size:.5rem; letter-spacing:.1em;
+  text-transform:uppercase; padding:5px 12px; border-radius:100px;
+  background:rgba(0,200,100,.07); border:1px solid var(--border); color:var(--acid);
+}
+
+/* ═══════════════════════════════════════
+   UNA GIORNATA AL MERCATO
+═══════════════════════════════════════ */
+#mercato {
+  background:var(--bone); color:#080e0a; position:relative; overflow:hidden;
+}
+#mercato::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 30% 20%, rgba(0,100,30,.06),transparent),
+    radial-gradient(ellipse 50% 50% at 75% 75%, rgba(180,140,60,.04),transparent);
+  pointer-events:none;
+}
+#mercato .eyebrow-line { background:#183320; }
+#mercato .eyebrow span { color:#183320; }
+#mercato .s-title em { color:#1a7040; }
+#mercato .s-title strong { color:#183320; }
+#mercato .s-body { color:rgba(8,14,10,.55); max-width:620px; }
+
+.mercato-layout { margin-top:80px; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+.mercato-hero-text { position:relative; }
+.mercato-date-badge {
+  display:inline-flex; align-items:center; gap:10px; margin-bottom:32px;
+  background:rgba(0,80,30,.08); border:1px solid rgba(0,80,30,.18);
+  border-radius:100px; padding:8px 20px;
+}
+.mercato-date-badge span { font-family:'Space Mono',monospace; font-size:.58rem; letter-spacing:.2em; text-transform:uppercase; color:#1a7040; }
+.mercato-date-dot { width:7px; height:7px; border-radius:50%; background:#1a7040; animation:sealPulse 2.5s infinite; }
+.mercato-big-text {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,5vw,5.5rem);
+  font-weight:400; line-height:.96; letter-spacing:-.03em; margin-bottom:28px;
+  color:#080e0a;
+}
+.mercato-big-text em { font-style:italic; color:#1a7040; }
+.mercato-big-text strong { font-weight:900; }
+.mercato-desc-text { font-size:.96rem; line-height:1.9; color:rgba(8,14,10,.58); margin-bottom:40px; max-width:450px; }
+.mercato-values { display:flex; gap:24px; }
+.mercato-val { text-align:center; }
+.mercato-val-n { font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:900; color:#1a7040; line-height:1; margin-bottom:5px; }
+.mercato-val-l { font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(8,14,10,.4); }
+
+.mercato-cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.mercato-card {
+  border-radius:18px; padding:32px 28px; position:relative; overflow:hidden;
+  border:1px solid rgba(0,80,30,.1); background:#fff;
+  box-shadow:0 4px 24px rgba(0,0,0,.05);
+  transition:all .38s var(--ease);
+}
+.mercato-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(to right,#183320,#1a7040); transform:scaleX(0); transition:transform .45s var(--ease); transform-origin:left; }
+.mercato-card:hover { border-color:rgba(0,80,30,.28); transform:translateY(-8px); box-shadow:0 32px 72px rgba(0,0,0,.1); }
+.mercato-card:hover::after { transform:scaleX(1); }
+.mercato-card-ico { width:46px; height:46px; border-radius:12px; background:rgba(0,80,30,.08); display:flex; align-items:center; justify-content:center; margin-bottom:18px; }
+.mercato-card-ico svg { width:22px; height:22px; stroke:#1a7040; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.mercato-card h4 { font-family:'Playfair Display',serif; font-size:1.12rem; font-weight:700; color:#080e0a; margin-bottom:10px; line-height:1.2; }
+.mercato-card p  { font-size:.8rem; line-height:1.74; color:rgba(8,14,10,.5); }
+.mercato-card-tag { display:inline-flex; align-items:center; gap:5px; background:rgba(0,80,30,.06); border:1px solid rgba(0,80,30,.15); border-radius:100px; padding:4px 10px; margin-top:12px; font-family:'Space Mono',monospace; font-size:.5rem; letter-spacing:.1em; color:#1a7040; }
+
+.mercato-full-strip {
+  margin-top:48px; padding:40px 44px; border-radius:20px;
+  background:linear-gradient(135deg,rgba(0,80,30,.06),rgba(0,80,30,.02));
+  border:1px solid rgba(0,80,30,.12);
+  display:flex; align-items:center; gap:40px; flex-wrap:wrap;
+}
+.mercato-strip-ico { flex-shrink:0; }
+.mercato-strip-ico svg { width:44px; height:44px; stroke:#1a7040; fill:none; stroke-width:1; stroke-linecap:round; stroke-linejoin:round; }
+.mercato-strip-text h4 { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:700; color:#080e0a; margin-bottom:8px; }
+.mercato-strip-text p { font-size:.86rem; line-height:1.75; color:rgba(8,14,10,.55); max-width:600px; }
+
+
+#partner { background:var(--void2); }
+.part-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:80px; }
+.p3 {
+  border:1px solid var(--slate3);border-radius:16px;padding:30px 26px;
+  background:rgba(8,14,10,.45);transition:all .35s var(--ease);position:relative;overflow:hidden;
+}
+.p3::after { content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--moss),var(--acid));transform:scaleX(0);transition:transform .45s var(--ease);transform-origin:left; }
+.p3:hover { border-color:var(--border2);transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,0,.38); }
+.p3:hover::after { transform:scaleX(1); }
+.p3-status { display:inline-flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;padding:4px 10px;border-radius:100px; }
+.st-ok   { color:var(--acid); background:rgba(0,200,100,.1); border:1px solid rgba(0,200,100,.22); }
+.st-wip  { color:#ffcc44;     background:rgba(255,200,0,.1);  border:1px solid rgba(255,200,0,.22); }
+.st-soon { color:var(--slate2);background:var(--slate3);      border:1px solid rgba(242,236,224,.08); }
+.st-dot  { width:5px;height:5px;border-radius:50%;background:currentColor; }
+.p3-name { font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;margin-bottom:12px;line-height:1.2; }
+.p3-role { font-size:.82rem;line-height:1.76;color:var(--slate2); }
+
+/* ═══════════════════════════════════════
+   MISSION PREMIUM — UN SISTEMA CHE UNISCE
+═══════════════════════════════════════ */
+#mission-premium {
+  background: var(--void);
+  position: relative;
+  overflow: hidden;
+  padding: var(--sec-pad);
+}
+#mission-premium::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0,200,100,.07), transparent),
+    radial-gradient(ellipse 40% 50% at 5% 80%, rgba(0,200,100,.04), transparent),
+    radial-gradient(ellipse 35% 45% at 95% 60%, rgba(110,255,140,.03), transparent);
+  pointer-events: none;
+}
+
+/* Decorative vertical lines */
+#mission-premium::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  width: 1px; height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(0,200,100,.08) 20%, rgba(0,200,100,.08) 80%, transparent);
+  pointer-events: none;
+}
+
+.mp-header {
+  text-align: center;
+  margin-bottom: 100px;
+  position: relative; z-index: 2;
+}
+.mp-header-tag {
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-bottom: 32px;
+}
+.mp-header-line { width: 48px; height: 1px; background: var(--acid); }
+.mp-header-tag span {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--acid);
+}
+.mp-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5.5vw, 6rem);
+  font-weight: 400; line-height: .96; letter-spacing: -.04em;
+  margin-bottom: 24px;
+}
+.mp-h2 em { font-style: italic; color: var(--acid); }
+.mp-h2 strong { font-weight: 900; }
+.mp-sub {
+  font-size: 1.06rem; line-height: 1.86;
+  color: var(--slate); max-width: 580px; margin: 0 auto;
+}
+
+/* The two-column split system */
+.mp-universe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative; z-index: 2;
+  background: var(--border);
+}
+
+.mp-pillar {
+  background: rgba(5,9,7,.95);
+  padding: 64px 56px;
+  position: relative;
+  overflow: hidden;
+  transition: background .5s var(--ease);
+}
+.mp-pillar:hover { background: rgba(8,14,10,1); }
+.mp-pillar::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, transparent, var(--acid), transparent);
+  transform: scaleX(0);
+  transition: transform .7s var(--ease);
+  transform-origin: center;
+}
+.mp-pillar:hover::before { transform: scaleX(1); }
+
+/* Big ambient glow inside each pillar */
+.mp-pillar-glow {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0;
+  transition: opacity .7s var(--ease);
+  pointer-events: none;
+}
+.mp-pillar:hover .mp-pillar-glow { opacity: 1; }
+.mp-pillar-b2b .mp-pillar-glow {
+  background: radial-gradient(circle, rgba(0,200,100,.12) 0%, transparent 65%);
+  top: -150px; right: -150px;
+}
+.mp-pillar-b2c .mp-pillar-glow {
+  background: radial-gradient(circle, rgba(110,255,140,.09) 0%, transparent 65%);
+  bottom: -150px; left: -150px;
+}
+
+/* Pillar header */
+.mp-pillar-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(0,200,100,.08);
+  border: 1px solid rgba(0,200,100,.18);
+  border-radius: 100px; padding: 7px 18px;
+  margin-bottom: 32px;
+}
+.mp-pillar-badge-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--acid); animation: sealPulse 2.5s infinite;
+}
+.mp-pillar-badge span {
+  font-family: 'Space Mono', monospace;
+  font-size: .56rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--acid);
+}
+.mp-pillar-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+  font-weight: 600; line-height: 1.0;
+  letter-spacing: -.02em; margin-bottom: 12px;
+}
+.mp-pillar-title em { font-style: italic; color: var(--acid); }
+.mp-pillar-desc {
+  font-size: .87rem; line-height: 1.82;
+  color: rgba(242,236,224,.44);
+  margin-bottom: 48px;
+  max-width: 400px;
+}
+
+/* Service items */
+.mp-services { display: flex; flex-direction: column; gap: 0; }
+.mp-service {
+  display: flex; align-items: flex-start; gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(242,236,224,.05);
+  cursor: default;
+  transition: all .35s var(--ease);
+}
+.mp-service:last-child { border-bottom: none; padding-bottom: 0; }
+.mp-service:first-child { padding-top: 0; }
+.mp-service:hover { padding-left: 10px; }
+
+.mp-svc-ico {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(0,200,100,.07);
+  border: 1px solid rgba(0,200,100,.14);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 2px;
+  transition: all .35s var(--ease);
+}
+.mp-service:hover .mp-svc-ico {
+  background: rgba(0,200,100,.15);
+  border-color: rgba(0,200,100,.32);
+  transform: scale(1.1) rotate(-3deg);
+}
+.mp-svc-ico svg {
+  width: 19px; height: 19px;
+  stroke: var(--acid); fill: none;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.mp-svc-content h4 {
+  font-size: .94rem; font-weight: 700;
+  margin-bottom: 4px; line-height: 1.3;
+  transition: color .3s;
+}
+.mp-service:hover .mp-svc-content h4 { color: var(--acid); }
+.mp-svc-content p {
+  font-size: .78rem; line-height: 1.7;
+  color: rgba(242,236,224,.36);
+}
+
+/* Number badge on top-right of each pillar */
+.mp-pillar-num {
+  position: absolute; top: 64px; right: 56px;
+  font-family: 'Playfair Display', serif;
+  font-size: 7rem; font-weight: 900; line-height: 1;
+  color: rgba(0,200,100,.04);
+  letter-spacing: -.04em;
+  pointer-events: none;
+  transition: color .5s var(--ease);
+  user-select: none;
+}
+.mp-pillar:hover .mp-pillar-num { color: rgba(0,200,100,.07); }
+
+/* Bottom connector bar */
+.mp-connector {
+  margin-top: 32px;
+  padding: 40px 52px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(5,9,7,.7);
+  display: flex; align-items: center; gap: 40px;
+  position: relative; z-index: 2;
+  backdrop-filter: blur(20px);
+  transition: border-color .4s, box-shadow .4s;
+}
+.mp-connector:hover {
+  border-color: var(--border2);
+  box-shadow: 0 40px 100px rgba(0,0,0,.4), 0 0 0 1px rgba(0,200,100,.06);
+}
+.mp-connector-orb {
+  width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%;
+  background: radial-gradient(circle at 33% 33%, var(--acid), var(--emerald));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 40px rgba(0,200,100,.3);
+  animation: sealPulse 4s ease-in-out infinite;
+}
+.mp-connector-orb svg {
+  width: 28px; height: 28px;
+  stroke: var(--void); fill: none;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.mp-connector-text h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  margin-bottom: 6px;
+}
+.mp-connector-text p {
+  font-size: .84rem; line-height: 1.72;
+  color: var(--slate2); max-width: 600px;
+}
+.mp-connector-stats {
+  display: flex; gap: 36px; margin-left: auto; flex-shrink: 0;
+}
+.mp-connector-stat { text-align: center; }
+.mp-connector-stat-v {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900;
+  color: var(--acid); line-height: 1; margin-bottom: 4px;
+}
+.mp-connector-stat-l {
+  font-size: .56rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--slate2);
+}
+
+@media(max-width:1024px) {
+  .mp-universe { grid-template-columns: 1fr; gap: 1px; }
+  .mp-pillar { padding: 48px 32px; }
+  .mp-connector { flex-direction: column; padding: 32px; gap: 24px; }
+  .mp-connector-stats { margin-left: 0; gap: 24px; }
+}
+
+/* ═══════════════════════════════════════
+   CTA / PAYOFF
+═══════════════════════════════════════ */
+#cta {
+  background:var(--void);
+  padding:160px clamp(28px,6vw,96px);
+  text-align:center;position:relative;overflow:hidden;
+}
+#cta::before {
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 90% 65% at 50% 50%,rgba(0,100,40,.22),transparent),
+             radial-gradient(ellipse 40% 45% at 18% 78%,rgba(0,200,100,.05),transparent);
+}
+#cta::after {
+  content:'';position:absolute;
+  width:900px;height:900px;border-radius:50%;
+  border:1px solid rgba(0,200,100,.04);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 0 90px rgba(0,200,100,.025),0 0 0 180px rgba(0,200,100,.015);
+}
+
+.cta-h {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.2rem,6vw,7rem);
+  font-weight:400;line-height:.96;letter-spacing:-.04em;
+  margin-bottom:32px;position:relative;z-index:1;
+}
+.cta-h em { font-style:italic;color:var(--acid); }
+.cta-h strong { font-weight:900; }
+.cta-payoff {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.4rem,2.8vw,2.4rem);
+  font-weight:400;font-style:italic;
+  color:rgba(242,236,224,.45);
+  margin-bottom:52px;position:relative;z-index:1;letter-spacing:-.02em;
+}
+.cta-payoff em { color:var(--acid);font-style:normal; }
+.cta-p { font-size:1.08rem;line-height:1.82;color:var(--slate);max-width:480px;margin:0 auto 60px;position:relative;z-index:1; }
+.cta-acts { display:flex;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:1; }
+.btn-cw {
+  background:var(--acid);color:var(--void);
+  padding:18px 54px;border-radius:2px;border:none;cursor:none;
+  font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;
+  transition:all .3s var(--ease);position:relative;overflow:hidden;
+}
+.btn-cw::before { content:'';position:absolute;inset:0;background:rgba(255,255,255,.15);transform:translateX(-101%);transition:transform .3s var(--ease); }
+.btn-cw:hover { transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,200,100,.32); }
+.btn-cw:hover::before { transform:none; }
+.btn-cgw {
+  background:transparent;border:1px solid rgba(242,236,224,.18);color:var(--bone);
+  padding:18px 54px;border-radius:2px;cursor:none;text-decoration:none;
+  font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;
+  transition:all .28s var(--ease);display:inline-block;
+}
+.btn-cgw:hover { border-color:var(--acid);color:var(--acid);transform:translateY(-4px); }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer { background:var(--void2);border-top:1px solid var(--border);padding:80px clamp(28px,6vw,96px) 44px; }
+.ft-g { display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;margin-bottom:60px;align-items:start; }
+.ft-brand { font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--acid);letter-spacing:-.04em;margin-bottom:16px; }
+.ft-brand em { color:var(--bone);font-style:italic;font-weight:400; }
+.ft-tag { font-size:.82rem;line-height:1.84;color:var(--slate2);max-width:280px; }
+.ft-col h5 { font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acid);margin-bottom:20px; }
+.ft-col ul { list-style:none;display:flex;flex-direction:column;gap:10px; }
+.ft-col li { font-size:.82rem;color:rgba(242,236,224,.38);line-height:1.5;cursor:none;transition:color .2s; }
+.ft-col li:hover { color:var(--bone); }
+.ft-bot { display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--slate3); }
+.ft-bot p { font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,224,.24); }
+
+/* ═══════════════════════════════════════
+   SIGNUP PAGE
+═══════════════════════════════════════ */
+#signup-page { min-height:100vh;background:var(--void2);position:relative; }
+.sp-bg { position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 25% 50%,rgba(0,100,40,.2),transparent),radial-gradient(ellipse 40% 55% at 80% 30%,rgba(0,200,100,.04),transparent); }
+.sp-geo { position:absolute;inset:0;pointer-events:none;overflow:hidden; }
+.sp-wrap { display:grid;grid-template-columns:1fr 1fr;min-height:100vh;position:relative;z-index:1; }
+.sp-left { padding:80px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(5,9,7,.5);border-right:1px solid var(--border);position:relative; }
+.sp-l-inner { flex:1;display:flex;flex-direction:column;justify-content:center; }
+.sp-logo { font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:900;color:var(--acid);letter-spacing:-.04em;margin-bottom:8px;display:block;text-decoration:none; }
+.sp-logo em { color:var(--bone);font-style:italic;font-weight:400; }
+.sp-tagline { font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;font-style:italic;color:var(--slate);line-height:1.4;max-width:310px;margin-bottom:52px; }
+.sp-why { display:flex;flex-direction:column;gap:20px; }
+.sp-why-item { display:flex;gap:16px;align-items:flex-start; }
+.sp-why-icon { width:40px;height:40px;border-radius:9px;background:rgba(0,200,100,.1);border:1px solid rgba(0,200,100,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+.sp-why-icon svg { width:18px;height:18px;stroke:var(--acid);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round; }
+.sp-why-text h4 { font-size:.88rem;font-weight:700;margin-bottom:3px; }
+.sp-why-text p  { font-size:.76rem;line-height:1.65;color:var(--slate2); }
+.sp-stats { display:flex;gap:32px; }
+.sp-stat-v { font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--acid);line-height:1;margin-bottom:4px; }
+.sp-stat-l { font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate2); }
+.sp-right { padding:80px 72px;display:flex;flex-direction:column;justify-content:center;background:rgba(8,14,10,.45); }
+.sp-form-head { margin-bottom:48px; }
+.sp-step { font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--acid);margin-bottom:12px;display:flex;align-items:center;gap:10px; }
+.sp-step::before { content:'';width:26px;height:1px;background:var(--acid); }
+.sp-form-title { font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.05;letter-spacing:-.025em;margin-bottom:10px; }
+.sp-form-title em { font-style:italic;color:var(--acid); }
+.sp-form-sub { font-size:.88rem;line-height:1.72;color:var(--slate); }
+.sp-progress { display:flex;gap:6px;margin-bottom:44px; }
+.sp-prog-step { height:3px;flex:1;border-radius:100px;background:rgba(242,236,224,.08);transition:background .4s; }
+.sp-prog-step.done   { background:var(--acid); }
+.sp-prog-step.active { background:rgba(0,200,100,.38); }
+.sp-form-step { display:none; }
+.sp-form-step.show { display:block;animation:stepIn .4s var(--ease); }
+@keyframes stepIn { from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:none;} }
+.form-group { margin-bottom:22px; }
+.form-label { display:block;font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,236,224,.4);margin-bottom:9px; }
+.form-input,.form-select,.form-textarea { width:100%;background:rgba(5,9,7,.75);border:1px solid rgba(242,236,224,.1);border-radius:7px;color:var(--bone);font-family:'Outfit',sans-serif;font-size:.94rem;padding:14px 18px;outline:none;cursor:none;transition:border-color .25s,box-shadow .25s;appearance:none; }
+.form-input::placeholder,.form-textarea::placeholder { color:rgba(242,236,224,.16); }
+.form-input:focus,.form-select:focus,.form-textarea:focus { border-color:rgba(0,200,100,.45);box-shadow:0 0 0 3px rgba(0,200,100,.06); }
+.form-textarea { resize:none;height:100px;line-height:1.6; }
+.form-select option { background:var(--void2); }
+.form-row { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+.plan-choice { display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px; }
+.plan-opt { border:1.5px solid rgba(242,236,224,.1);border-radius:12px;padding:17px 12px;cursor:none;transition:all .25s;background:transparent;color:var(--bone);text-align:center;position:relative; }
+.plan-opt.sel { border-color:var(--acid);background:rgba(0,200,100,.1); }
+.plan-opt-name  { font-size:.86rem;font-weight:700;margin-bottom:5px; }
+.plan-opt-price { font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--acid);line-height:1;margin-bottom:3px; }
+.plan-opt-sub   { font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--slate2); }
+.plan-opt:hover:not(.sel) { border-color:rgba(0,200,100,.26);background:rgba(0,200,100,.04); }
+.plan-opt-check { position:absolute;top:8px;right:8px;width:17px;height:17px;border-radius:50%;background:var(--acid);display:none;align-items:center;justify-content:center; }
+.plan-opt.sel .plan-opt-check { display:flex; }
+.plan-opt-check svg { width:9px;height:9px;stroke:var(--void);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round; }
+.tipo-grid { display:grid;grid-template-columns:1fr 1fr;gap:8px; }
+.tipo-opt { border:1px solid rgba(242,236,224,.1);border-radius:9px;padding:12px 14px;cursor:none;transition:all .22s;background:transparent;color:var(--bone);font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;text-align:left;display:flex;align-items:center;gap:9px; }
+.tipo-opt::before { content:'';width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(242,236,224,.16);flex-shrink:0;transition:all .22s; }
+.tipo-opt.sel { border-color:rgba(0,200,100,.36);background:rgba(0,200,100,.07);color:var(--acid); }
+.tipo-opt.sel::before { background:var(--acid);border-color:var(--acid);box-shadow:0 0 8px rgba(0,200,100,.4); }
+.form-nav { display:flex;justify-content:space-between;align-items:center;margin-top:34px; }
+.btn-fnav { padding:14px 34px;border-radius:4px;font-family:'Outfit',sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:all .25s;border:none; }
+.btn-fnav-back { background:transparent;border:1px solid rgba(242,236,224,.12);color:rgba(242,236,224,.45); }
+.btn-fnav-back:hover { border-color:rgba(242,236,224,.26);color:var(--bone); }
+.btn-fnav-next { background:var(--acid);color:var(--void); }
+.btn-fnav-next:hover { background:var(--acid2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,200,100,.28); }
+.sp-success { text-align:center;padding:64px 40px;display:none;flex-direction:column;align-items:center;gap:26px; }
+.sp-success.show { display:flex; }
+.success-ring { width:104px;height:104px;border-radius:50%;background:rgba(0,200,100,.1);border:2px solid rgba(0,200,100,.35);display:flex;align-items:center;justify-content:center;animation:successPop .65s var(--ease); }
+@keyframes successPop { from{transform:scale(.5);opacity:0;}to{transform:scale(1);opacity:1;} }
+.success-ring svg { width:46px;height:46px;stroke:var(--acid);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round; }
+.success-h { font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;color:var(--acid); }
+.success-p { font-size:.94rem;line-height:1.78;color:var(--slate);max-width:360px; }
+.success-steps { display:flex;flex-direction:column;gap:12px;width:100%;max-width:390px; }
+.ss-item { display:flex;gap:14px;align-items:center;padding:15px 18px;background:rgba(0,200,100,.05);border:1px solid rgba(0,200,100,.13);border-radius:10px; }
+.ss-num { width:26px;height:26px;border-radius:50%;background:rgba(0,200,100,.16);border:1px solid rgba(0,200,100,.36);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;color:var(--acid);flex-shrink:0; }
+.ss-text { font-size:.8rem;color:rgba(242,236,224,.6); }
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1024px) {
+  nav { padding:18px 28px; }
+  nav.sc { padding:14px 28px; }
+  .nav-links,.nav-cta { display:none; }
+  #hero { grid-template-columns:1fr;padding:110px 28px 80px; }
+  .hero-r,.hero-float-badge { display:none; }
+  .sistema-wrap,.coop-grid,.imp-grid,.merc-grid { grid-template-columns:1fr;gap:48px; }
+  .p-grid,.settori-grid,.num-grid,.piani,.part-grid,.cogs-g,.norm-grid { grid-template-columns:1fr; }
+  .num-inner { padding:0 28px; }
+  .sp-left { display:none; }
+  .sp-wrap { grid-template-columns:1fr; }
+  .sp-right { padding:80px 28px; }
+  footer { padding:60px 28px 32px; }
+  .ft-g { grid-template-columns:1fr 1fr;gap:40px; }
+  .ft-bot { flex-direction:column;gap:10px;text-align:center; }
+  #cta { padding:100px 28px; }
+  .app-strip-inner { grid-template-columns:1fr;gap:32px; }
+  #app-strip { padding:60px 28px; }
+  .zp-stage { min-height:300px; }
+  .ann-l1,.ann-l2,.ann-r1,.ann-r2 { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- Ambient -->
+<div class="ambient">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <a href="#" class="nav-logo" onclick="showPage('main')">Ri<em>-Mani</em></a>
+  <ul class="nav-links">
+    <li><a href="#sistema">Zeropack</a></li>
+    <li><a href="#cna-partnership">CNA</a></li>
+    <li><a href="#recycle-station">Community</a></li>
+    <li><a href="#mercato">Mercato</a></li>
+    <li><a href="#economia">Modello</a></li>
+    <li><a href="#impatto">Impatto</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="showPage('signup');return false;"><span>Entra nella Rete</span></a>
+</nav>
+
+<!-- ══════════════════ MAIN PAGE ══════════════════ -->
+<div id="main-page" class="page active">
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-geo">
+    <svg width="800" height="800" style="top:-200px;right:-160px;" aria-hidden="true">
+      <circle cx="400" cy="400" r="390" stroke="#00c864" stroke-width=".6" fill="none"/>
+      <circle cx="400" cy="400" r="280" stroke="#00c864" stroke-width=".3" fill="none"/>
+      <circle cx="400" cy="400" r="170" stroke="#6eff8c" stroke-width=".3" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="hero-l">
+
+    <h1 class="hero-h1">
+      Il packaging<br>
+      <em>scompare.</em>
+      <strong>Il futuro<br>rimane.</strong>
+    </h1>
+    <p class="hero-desc">Ri-Mani è il primo ecosistema cooperativo italiano dedicato al packaging biodegradabile e idrosolubile per gli artigiani locali. Tecnologia ZEROPACK brevettabile, conformità normativa garantita, rete CNA su tutto il territorio.</p>
+    <div class="hero-btns">
+      <a href="#sistema" class="btn-main">
+        Scopri ZEROPACK
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#economia" class="btn-ghost">Modello Economico</a>
+    </div>
+  </div>
+
+  <div class="hero-r">
+    <div class="h-stats" style="grid-template-columns:repeat(3,1fr);">
+      <div class="h-stat"><div class="h-stat-v">–97<sup>%</sup></div><div class="h-stat-l">Plastica con 100 partner</div></div>
+      <div class="h-stat"><div class="h-stat-v">€26k</div><div class="h-stat-l">Utile netto anno 1</div></div>
+      <div class="h-stat"><div class="h-stat-v">5</div><div class="h-stat-l">Partner per break-even</div></div>
+    </div>
+    <div class="h-pkg">
+      <div class="pkg-thumb">
+        <div class="pkg-thumb-brand">ZERO</div>
+        <div class="pkg-thumb-seal"></div>
+      </div>
+      <div class="pkg-info">
+        <h4>Sistema ZEROPACK</h4>
+        <p>Guscio in carta cellulosa + Anima idrosolubile. Dissoluzione completa in meno di 2 minuti. Indicatore freschezza brevettabile integrato.</p>
+        <div class="pkg-tag"><div class="pkg-tag-dot"></div>Indicatore antociani attivo</div>
+      </div>
+    </div>
+    <div class="h-feats">
+      <div class="h-feat"><div class="h-feat-v">2<span style="font-size:.9rem">min</span></div><div class="h-feat-l">Dissoluzione completa</div></div>
+      <div class="h-feat"><div class="h-feat-v">€0,29</div><div class="h-feat-l">Costo per confezione</div></div>
+      <div class="h-feat"><div class="h-feat-v">+55%</div><div class="h-feat-l">Margine unitario</div></div>
+    </div>
+  </div>
+
+  <div class="hero-float-badge">
+    <div class="hfb-dot"></div>
+    <div>
+      <div class="hfb-val">Break-even</div>
+      <div class="hfb-text">5 partner · €177 / impresa / mese</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-pill"><div class="scroll-dot"></div></div>
+    <span>Esplora</span>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee" role="marquee" aria-label="Dati chiave Ri-Mani">
+  <div class="mq-inner">
+    <span class="mq-i">ZEROPACK<span class="mq-sep">◆</span></span>
+    <span class="mq-i">EU 10/2011 Certificato<span class="mq-sep">◆</span></span>
+    <span class="mq-i">Direttiva UE SUP 2025<span class="mq-sep">◆</span></span>
+    <span class="mq-i">Antociani Brevettabili<span class="mq-sep">◆</span></span>
+    <span class="mq-i">–40/60% costo unitario<span class="mq-sep">◆</span></span>
+    <span class="mq-i">Film HPMC · Caseina Edibile<span class="mq-sep">◆</span></span>
+    <span class="mq-i">Cooperativa Imolese<span class="mq-sep">◆</span></span>
+    <span class="mq-i">CNA Imola Partner<span class="mq-sep">◆</span></span>
+    <span class="mq-i">18 Fondatori<span class="mq-sep">◆</span></span>
+    <span class="mq-i">Break-even 5 partner<span class="mq-sep">◆</span></span>
+    <span class="mq-i">App in sviluppo Q3 2026<span class="mq-sep">◆</span></span>
+    <span class="mq-i">ZEROPACK<span class="mq-sep">◆</span></span>
+    <span class="mq-i">EU 10/2011 Certificato<span class="mq-sep">◆</span></span>
+    <span class="mq-i">Direttiva UE SUP 2025<span class="mq-sep">◆</span></span>
+    <span class="mq-i">Antociani Brevettabili<span class="mq-sep">◆</span></span>
+    <span class="mq-i">–40/60% costo unitario<span class="mq-sep">◆</span></span>
+    <span class="mq-i">Film HPMC · Caseina Edibile<span class="mq-sep">◆</span></span>
+    <span class="mq-i">Cooperativa Imolese<span class="mq-sep">◆</span></span>
+    <span class="mq-i">CNA Imola Partner<span class="mq-sep">◆</span></span>
+    <span class="mq-i">18 Fondatori<span class="mq-sep">◆</span></span>
+    <span class="mq-i">Break-even 5 partner<span class="mq-sep">◆</span></span>
+    <span class="mq-i">App in sviluppo Q3 2026<span class="mq-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- ─── PROBLEMA ─── -->
+<section id="problema">
+  <div style="text-align:center;max-width:680px;margin:0 auto 72px;">
+    <div class="eyebrow rv" style="justify-content:center;"><div class="eyebrow-line"></div><span>01 — La Sfida</span><div class="eyebrow-line" style="transform:scaleX(-1);"></div></div>
+    <h2 class="s-title rv">Il sistema del packaging<br><em>è obsoleto.</em></h2>
+    <p class="s-body rv" style="max-width:100%;margin:0 auto;">L'artigiano italiano affronta ogni giorno costi insostenibili, burocrazia soffocante e materiali plastici senza alternative reali. Il mercato ha costruito soluzioni per le catene industriali — non per chi produce con le mani.</p>
+  </div>
+  <div class="p-grid rv d3">
+    <div class="p-card">
+      <div class="p-n">01</div>
+      <h3>Plastica senza alternative reali</h3>
+      <p>Il packaging biodegradabile certificato è fuori portata per il piccolo artigiano: costa il doppio, richiede smaltimento specializzato e nessun fornitore pensa alla scala locale.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-n">02</div>
+      <h3>Costi nascosti che erodono i margini</h3>
+      <p>Certificazione EU 10/2011 a €4.800/anno, aggiornamenti normativi mensili, registro rifiuti RENTRI. Oneri che il player industriale spalma su milioni di pezzi — e che schiaccia il piccolo produttore.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-n">03</div>
+      <h3>Nessuna tecnologia per la freschezza</h3>
+      <p>L'indicatore visivo di freschezza integrato nel packaging non esiste per il mercato artigianale. Il consumatore non sa — e lo spreco alimentare cresce ogni anno.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CNA PARTNERSHIP ─── -->
+<section id="cna-partnership">
+  <div class="eyebrow rv"><div class="eyebrow-line"></div><span>04 — Sinergia CNA</span></div>
+  <h2 class="s-title rv">Una partnership<br><em>che crea valore</em><br><strong>in entrambe le direzioni.</strong></h2>
+  <p class="s-body rv">Ri-Mani e CNA Imola non sono semplicemente partner — sono due facce della stessa moneta. Quello che Ri-Mani porta a CNA e quello che CNA porta a Ri-Mani creano un ecosistema impossibile da replicare singolarmente.</p>
+
+  <div class="cna-grid rv d2">
+    <!-- RI-MANI PER CNA -->
+    <div class="cna-card" style="background:rgba(5,9,7,.85);">
+      <div class="cna-card-bg"></div>
+      <div class="cna-card-header">
+        <div class="cna-arrow">→</div>
+        <div class="cna-card-label">Ri-Mani per CNA</div>
+      </div>
+      <h3>Cosa porta<br>Ri-Mani a CNA</h3>
+      <p class="cna-desc">Strumenti concreti, servizi nuovi e visibilità per portare innovazione reale agli associati.</p>
+      <div class="cna-items">
+        <div class="cna-item">
+          <div class="cna-item-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <p><strong style="color:var(--bone);">Adempimenti amministrativi</strong> — Gestione rifiuti, RENTRI, MUD: un servizio nuovo e concreto da offrire agli associati CNA, chiavi in mano.</p>
+        </div>
+        <div class="cna-item">
+          <div class="cna-item-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+          <p><strong style="color:var(--bone);">Visibilità su innovazione e sostenibilità</strong> — CNA Imola diventa il punto di riferimento per l'artigianato sostenibile in Emilia-Romagna.</p>
+        </div>
+        <div class="cna-item">
+          <div class="cna-item-ico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <p><strong style="color:var(--bone);">Dati e report sull'impatto ambientale</strong> — Statistiche territoriali reali, documentate e certificabili, da condividere con istituzioni e stakeholders.</p>
+        </div>
+      </div>
+      <div class="cna-stat-row">
+        <div class="cna-stat"><div class="cna-stat-v">1.400<span style="font-size:1rem;">+</span></div><div class="cna-stat-l">Imprese CNA Imola</div></div>
+        <div class="cna-stat"><div class="cna-stat-v">0</div><div class="cna-stat-l">Adempimenti extra</div></div>
+        <div class="cna-stat"><div class="cna-stat-v">100%</div><div class="cna-stat-l">Automatizzato</div></div>
+      </div>
+    </div>
+
+    <!-- CNA PER RI-MANI -->
+    <div class="cna-card" style="background:rgba(8,14,10,.7);">
+      <div class="cna-card-bg"></div>
+      <div class="cna-card-header">
+        <div class="cna-arrow">←</div>
+        <div class="cna-card-label">CNA per Ri-Mani</div>
+      </div>
+      <h3>Cosa porta<br>CNA a Ri-Mani</h3>
+      <p class="cna-desc">Accesso diretto, credibilità istituzionale e una rete territoriale consolidata che nessun startup può costruire da zero.</p>
+      <div class="cna-items">
+        <div class="cna-item">
+          <div class="cna-item-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <p><strong style="color:var(--bone);">Accesso diretto a 1.400+ imprese</strong> — Il canale commerciale più efficiente nel territorio imolese, già attivo e fidelizzato.</p>
+        </div>
+        <div class="cna-item">
+          <div class="cna-item-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <p><strong style="color:var(--bone);">Validazione istituzionale</strong> — Il marchio CNA Imola come garante di qualità e serietà verso soci, istituzioni e media del territorio.</p>
+        </div>
+        <div class="cna-item">
+          <div class="cna-item-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <p><strong style="color:var(--bone);">Rete territoriale consolidata</strong> — Spazi, eventi, canali di comunicazione e relazioni istituzionali già costruiti in anni di lavoro sul campo.</p>
+        </div>
+      </div>
+
+      <div class="cna-categories" style="margin-top:28px;max-width:100%;">
+        <div class="cna-cat"><div class="cna-cat-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="cna-cat-name">Costruzioni</div></div>
+        <div class="cna-cat"><div class="cna-cat-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/></svg></div><div class="cna-cat-name">Produzioni</div></div>
+        <div class="cna-cat"><div class="cna-cat-ico"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg></div><div class="cna-cat-name">Alimentare</div></div>
+        <div class="cna-cat"><div class="cna-cat-ico"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div class="cna-cat-name">Benessere</div></div>
+        <div class="cna-cat"><div class="cna-cat-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="cna-cat-name">Moda</div></div>
+        <div class="cna-cat"><div class="cna-cat-ico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="cna-cat-name">Trasporti</div></div>
+        <div class="cna-cat"><div class="cna-cat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div><div class="cna-cat-name">Comunicaz.</div></div>
+        <div class="cna-cat"><div class="cna-cat-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="cna-cat-name">Comunità</div></div>
+        <div class="cna-cat"><div class="cna-cat-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/></svg></div><div class="cna-cat-name">Artistico</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="settori" style="position:relative;overflow:hidden;">
+  <div class="eyebrow rv"><div class="eyebrow-line"></div><span>03 — Settori</span></div>
+  <h2 class="s-title rv">Ogni artigiano.<br><em>Un'unica soluzione.</em></h2>
+  <p class="s-body rv">Ri-Mani serve trasversalmente la rete CNA con soluzioni specifiche per ogni filiera — dal packaging alimentare al cantiere edile, dalla produzione industriale al benessere.</p>
+
+  <div class="settori-grid rv d2">
+    <div class="settore-card">
+      <div class="settore-ico">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>CNA AgroAlimentare</h3>
+      <p>Packaging Guscio+Anima per macellerie, pescherie, forni e gastronomie. Indicatore freschezza, EU 10/2011 incluso. Zero plastica nel punto vendita.</p>
+      <div class="settore-tag">Packaging · Freschezza</div>
+    </div>
+    <div class="settore-card">
+      <div class="settore-ico">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <h3>CNA Costruzioni</h3>
+      <p>Sacchi idrosolubili PVA per additivi e pigmenti. Si buttano interi nell'impasto — zero rifiuti, zero contatto chimico. Sacchi biodegradabili per macerie.</p>
+      <div class="settore-tag">Sacchi PVA · Zero rifiuti</div>
+    </div>
+    <div class="settore-card">
+      <div class="settore-ico">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      </div>
+      <h3>CNA Benessere e Sanità</h3>
+      <p>Capsule monodose in alginato di sodio per shampoo, maschere, trattamenti. Ogni dose scompare nell'acqua — zero flaconi, dosi precise, costi ridotti.</p>
+      <div class="settore-tag">Capsule · Monodose</div>
+    </div>
+    <div class="settore-card">
+      <div class="settore-ico">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <h3>CNA Produzione</h3>
+      <p>Film protettivo PVOH idrosolubile per componenti industriali. Dissoluzione in acqua calda a 60–80°C in 2 minuti. Nessuna plastica da smaltire a destinazione.</p>
+      <div class="settore-tag">Film PVOH · Industriale</div>
+    </div>
+    <div class="settore-card">
+      <div class="settore-ico">
+        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      </div>
+      <h3>CNA Moda</h3>
+      <p>Imballaggi interni biodegradabili in fibra di cellulosa pressata e amido di mais espanso. Stessa protezione del polistirolo — smaltimento nell'umido.</p>
+      <div class="settore-tag">Biodegradabile · Tessile</div>
+    </div>
+    <div class="settore-card">
+      <div class="settore-ico">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>Servizi Burocratici</h3>
+      <p>Per tutti i settori CNA: gestione RENTRI, MUD, aggiornamenti normativi automatici, bandi green. La burocrazia ambientale non è più un problema dell'artigiano.</p>
+      <div class="settore-tag">RENTRI · MUD · Bandi</div>
+    </div>
+    <div class="settore-card">
+      <div class="settore-ico">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>CNA Trasporti e Logistica</h3>
+      <p>Recycle Station per la raccolta differenziata certificata. Report mensile di impatto ambientale. Tracciabilità RENTRI integrata — zero adempimenti per l'impresa.</p>
+      <div class="settore-tag">Recycle Station · Report</div>
+    </div>
+    <div class="settore-card">
+      <div class="settore-ico">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      </div>
+      <h3>App Ri-Mani</h3>
+      <p>Dashboard impatto personale, mappa sostenibile, gestione punti fedeltà, scansione QR packaging. Fidelizzazione del consumatore finale direttamente integrata.</p>
+      <div class="settore-tag">iOS · Android · Q3 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FRESHNESS DEMO FULL WIDTH ─── -->
+<section id="fresh-demo" class="rv">
+  <div class="fd-ambient" id="fdAmbient">
+    <div class="fd-ambient-orb fd-orb-1" id="fdOrb1" style="background:radial-gradient(circle,rgba(200,30,10,.18) 0%,transparent 65%);"></div>
+    <div class="fd-ambient-orb fd-orb-2" id="fdOrb2" style="background:radial-gradient(circle,rgba(200,30,10,.1) 0%,transparent 65%);"></div>
+  </div>
+
+  <div class="fd-header rv">
+    <div class="fd-eyebrow">
+      <div class="fd-eyebrow-line"></div>
+      <span>02b — Tecnologia Antociani</span>
+      <div class="fd-eyebrow-line" style="transform:scaleX(-1)"></div>
+    </div>
+    <h2 class="fd-title rv d1">Demo Interattiva —<br><em>Sigillo Freschezza</em></h2>
+    <p class="fd-sub rv d2">Gli antociani naturali cambiano colore in risposta all'ossidazione del prodotto. <strong>Rosso = freschissimo.</strong> Ambra = attenzione. Verde = scaduto. Nessun altra tecnologia al mondo integra questo indicatore nel packaging.</p>
+  </div>
+
+  <div class="fd-stage">
+    <!-- Left: state info -->
+    <div class="fd-info rv d2">
+      <div class="fd-state-display">
+        <div class="fd-state-tag red" id="fdStateTag">STATO CORRENTE</div>
+        <div class="fd-state-name red" id="fdStateName">Freschissimo</div>
+        <p class="fd-state-desc" id="fdStateDesc">Sigillo rosso brillante. Gli antociani sono integri — nessuna ossidazione rilevata. Il prodotto è al massimo della sua qualità e sapore. Consumare subito.</p>
+      </div>
+      <div class="fd-meter-wrap">
+        <div class="fd-meter-label">Livello ossidazione antociani</div>
+        <div class="fd-meter-track"><div class="fd-meter-fill" id="fdMeterFill" style="width:4%;background:linear-gradient(90deg,#c01010,#ff5040)"></div></div>
+        <div class="fd-meter-ticks">
+          <span class="fd-meter-tick">0% — Integro</span>
+          <span class="fd-meter-tick">50%</span>
+          <span class="fd-meter-tick">100% — Degradato</span>
+        </div>
+      </div>
+      <div class="fd-science">
+        <div class="fd-science-title">Come funzionano gli antociani</div>
+        <p>Pigmenti naturali presenti in frutta e verdura. Quando il prodotto alimentare si ossida, reagiscono cambiando colore in modo progressivo e visibile — senza elettronica, senza batterie, senza app. Solo chimica naturale integrata nel packaging.</p>
+      </div>
+    </div>
+
+    <!-- Center: big package -->
+    <div class="fd-pkg-center">
+      <div style="position:relative;">
+        <div class="fd-pkg-3d" id="fdPkg">
+          <div class="fd-pkg-face">
+            <div>
+              <div class="fd-pkg-brand">ZERO<em>pack</em></div>
+              <div class="fd-pkg-sub">by Ri-Mani</div>
+            </div>
+            <div class="fd-pkg-seal red" id="fdSeal">
+              <div class="fd-pkg-seal-inner"></div>
+            </div>
+            <div class="fd-pkg-seal-label" id="fdSealLabel">Freschissimo</div>
+            <div class="fd-pkg-cert">
+              <span>EU 10/2011</span>
+              <div class="fd-pkg-cert-dot"></div>
+              <span>Certificato</span>
+            </div>
+          </div>
+          <div class="fd-pkg-side"></div>
+        </div>
+        <div class="fd-pkg-shadow"></div>
+      </div>
+    </div>
+
+    <!-- Right: controls -->
+    <div class="fd-controls rv d3">
+      <div class="fd-controls-label">Seleziona stato prodotto</div>
+      <div class="fd-btns">
+        <button class="fd-btn fd-red on" onclick="setFreshNew('fresco',this)">
+          <div class="fd-btn-dot"></div>
+          <div class="fd-btn-text">
+            <div class="fd-btn-name">🔴 Freschissimo</div>
+            <div class="fd-btn-sub">Antociani integri · Ossidazione 0%</div>
+          </div>
+        </button>
+        <button class="fd-btn fd-amber" onclick="setFreshNew('medio',this)">
+          <div class="fd-btn-dot"></div>
+          <div class="fd-btn-text">
+            <div class="fd-btn-name">🟡 Attenzione</div>
+            <div class="fd-btn-sub">Ossidazione parziale · Consumare oggi</div>
+          </div>
+        </button>
+        <button class="fd-btn fd-green" onclick="setFreshNew('scaduto',this)">
+          <div class="fd-btn-dot"></div>
+          <div class="fd-btn-text">
+            <div class="fd-btn-name">🟢 Scaduto</div>
+            <div class="fd-btn-sub">Antociani degradati · Non consumare</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="fd-days-indicator">
+        <div class="fd-days-title">Timeline conservazione</div>
+        <div class="fd-days-bar" id="fdDaysBar">
+          <!-- filled by JS -->
+        </div>
+        <div class="fd-days-labels">
+          <span>Giorno 1</span>
+          <span>Giorno 4</span>
+          <span>Giorno 7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="sistema">
+  <div class="eyebrow rv"><div class="eyebrow-line"></div><span>02 — Tecnologia</span></div>
+  <h2 class="s-title rv">Il Sistema <em>ZEROPACK.</em><br><strong>Dissolve il problema.</strong></h2>
+  <p class="s-body rv">Due strati. Un'unica architettura modulare che si adatta a ogni filiera artigianale — dal forno alla macelleria, dal cantiere al salone. E un indicatore di freschezza brevettabile che non esiste ancora al mondo.</p>
+
+  <div class="sistema-wrap rv d2">
+    <!-- 3D ZEROPACK Visual -->
+    <div class="zp-stage">
+      <div class="zp-glow"></div>
+      <div class="zp-3d" id="zpPkg">
+        <div class="zp-face-f">
+          <div>
+            <div class="zp-brand">ZERO<em>pack</em></div>
+            <div class="zp-sub" style="text-align:center;margin-top:4px;">by Ri-Mani</div>
+          </div>
+          <div class="zp-seal-outer red" id="zpSeal">
+            <div class="zp-seal-inner"></div>
+          </div>
+          <div class="zp-seal-label" id="zpSealLabel">Freschissimo</div>
+          <div class="zp-cert">
+            <span>EU 10/2011</span>
+            <div class="zp-cert-dot"></div>
+            <span>Certificato</span>
+          </div>
+        </div>
+        <div class="zp-face-s"></div>
+
+        <div class="zp-ann ann-l1">
+          <div class="ann-box"><strong>Guscio</strong><span>Carta cellulosa riciclata</span></div>
+        </div>
+        <div class="zp-ann ann-l2">
+          <div class="ann-box"><strong>Anima</strong><span>Film HPMC · &lt;2 min dissoluzione</span></div>
+        </div>
+        <div class="zp-ann ann-r1">
+          <div class="ann-box"><strong>Sigillo antociani</strong><span>Freschezza visiva · Brevettabile</span></div>
+        </div>
+        <div class="zp-ann ann-r2">
+          <div class="ann-box"><strong>Guscio riciclabile</strong><span>Carta certificata FSC</span></div>
+        </div>
+      </div>
+      <div class="zp-shadow"></div>
+    </div>
+
+    <!-- Layers -->
+    <div class="layers-col">
+      <div class="layer">
+        <div class="layer-ico">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div>
+          <div class="layer-tag">Strato esterno</div>
+          <div class="layer-name">Guscio</div>
+          <div class="layer-desc">Carta cellulosa riciclata, rinforzata, idrorepellente. Protegge il prodotto, porta il marchio, è riciclabile convenzionalmente. Conforme PPWR 2030.</div>
+          <span class="layer-badge badge-g">Riciclabile · FSC Certificato</span>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-ico">
+          <svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div>
+          <div class="layer-tag">Strato interno</div>
+          <div class="layer-name">Anima</div>
+          <div class="layer-desc">Film HPMC o caseina edibile a seconda della filiera. Si dissolve completamente in acqua calda in meno di 2 minuti. Zero residui, zero tossicità, zero rifiuti.</div>
+          <span class="layer-badge badge-b">Idrosolubile · Certificato EU 10/2011</span>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-ico">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <div>
+          <div class="layer-tag">Innovazione brevettabile</div>
+          <div class="layer-name">Sigillo Antociani</div>
+          <div class="layer-desc">Un indicatore visivo di freschezza integrato nella confezione: gli antociani naturali cambiano colore in risposta all'ossidazione. Rosso = freschissimo. Ambra = attenzione. Verde = scaduto.</div>
+          <span class="layer-badge badge-g">Brevettabile · Esclusiva Ri-Mani</span>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── RECYCLE STATION ─── -->
+<section id="recycle-station">
+  <div class="eyebrow rv"><div class="eyebrow-line"></div><span>Community — Recycle Station</span></div>
+  <h2 class="s-title rv">Ricicla.<br><em>Guadagna punti.</em><br><strong>Cambia Imola.</strong></h2>
+  <p class="s-body rv">Le Recycle Station sono dispenser intelligenti posizionati nel centro storico di Imola. Conferisci i tuoi rifiuti — ottieni punti fedeltà spendibili in tutta la rete Ri-Mani. Semplice, per tutti, senza eccezioni.</p>
+
+  <div class="rs-layout rv d2">
+    <!-- Visual: Flip Card (Stazione | Carta fedeltà) -->
+    <div class="rs-visual">
+
+      <!-- Toggle tabs -->
+      <div class="rs-view-tabs">
+        <button class="rs-tab active" onclick="rsFlip(this,'front')">📍 La Stazione</button>
+        <button class="rs-tab" onclick="rsFlip(this,'back')">💳 La Tessera</button>
+      </div>
+
+      <!-- Flip container -->
+      <div class="rs-flip-outer" id="rsFlipOuter">
+        <div class="rs-flip-glow"></div>
+        <div class="rs-flip-inner">
+
+          <!-- FACE FRONT: Real photo -->
+          <div class="rs-face rs-face-front">
+            <div class="rs-photo-frame">
+              <img src="RecycleStation.jpeg"
+                   alt="Recycle Station Ri-Mani"
+                   class="rs-photo-img"
+                   loading="lazy" />
+              <div class="rs-photo-overlay"></div>
+              <div class="rs-scan-badge">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+                <div class="rs-scan-txt">App o <strong>tessera fisica</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FACE BACK: Loyalty card -->
+          <div class="rs-face rs-face-back">
+            <div class="rs-card-scene">
+              <div class="rs-card-glow"></div>
+              <div class="rs-card">
+                <div class="rs-card-inner">
+                  <div class="rs-card-top">
+                    <div class="rs-card-logo">Ri<em>-Mani</em><small>Loyalty Card</small></div>
+                    <div class="rs-card-chip"></div>
+                  </div>
+                  <div>
+                    <div class="rs-card-pts-label">Punti accumulati</div>
+                    <div class="rs-card-pts-value" id="loyaltyPts">1<span>,</span>247</div>
+                  </div>
+                  <div class="rs-card-bot">
+                    <div class="rs-card-number">•••• •••• 4821</div>
+                    <div class="rs-card-name">Marco R.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="rs-notif">
+                <div class="rs-notif-top">
+                  <div class="rs-notif-dot"></div>
+                  <div class="rs-notif-label">Punti guadagnati</div>
+                </div>
+                <div class="rs-notif-pts"><em id="rsNotifPts">+50</em> punti</div>
+                <div class="rs-notif-sub" id="rsNotifSub">Carta conferita · 2 min fa</div>
+              </div>
+              <div class="rs-scan-badge">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+                <div class="rs-scan-txt">App o <strong>tessera fisica</strong></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Material pills -->
+      <div class="rs-materials">
+        <div class="rs-mat rs-mat-p">
+          <div class="rs-mat-dot"></div>
+          Plastica
+          <span class="rs-mat-pts">+20 pt</span>
+        </div>
+        <div class="rs-mat rs-mat-c">
+          <div class="rs-mat-dot"></div>
+          Carta
+          <span class="rs-mat-pts">+15 pt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info panel -->
+    <div class="rs-info">
+      <div class="rs-how">
+        <div class="rs-step">
+          <div class="rs-step-n">1</div>
+          <div class="rs-step-txt">
+            <h4>Conferisci i tuoi rifiuti</h4>
+            <p>Plastica, carta e organico nelle apposite aperture della stazione. Interfaccia progettata per tutti — nessuna complicazione, anche per chi non è nativo digitale.</p>
+          </div>
+        </div>
+        <div class="rs-step">
+          <div class="rs-step-n">2</div>
+          <div class="rs-step-txt">
+            <h4>Scansiona app o tessera fisica</h4>
+            <p>La tua identità è la tua app Ri-Mani o la tessera fisica. Funziona esattamente come una carta fedeltà — semplice, immediato, per tutti.</p>
+          </div>
+        </div>
+        <div class="rs-step">
+          <div class="rs-step-n">3</div>
+          <div class="rs-step-txt">
+            <h4>Accumuli punti. Subito.</h4>
+            <p>Ogni conferimento genera punti spendibili immediatamente: al mercato del mercoledì, presso gli artigiani partner, online tramite app.</p>
+          </div>
+        </div>
+        <div class="rs-step">
+          <div class="rs-step-n">4</div>
+          <div class="rs-step-txt">
+            <h4>Il ciclo si chiude in modo certificato</h4>
+            <p>I materiali vengono tracciati e inviati ai partner certificati. Il ciclo circolare è documentabile — ogni conferimento conta e lascia una traccia reale.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rs-pts-bar">
+        <div class="rs-pts-bar-ico">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="rs-pts-bar-txt">
+          <h4>Punti spendibili ovunque nella rete</h4>
+          <p>Mercato del mercoledì, artigiani partner, prodotti Zeropack. I punti non scadono.</p>
+        </div>
+        <div class="rs-pts-bar-val">
+          <strong>1.000 pt</strong>
+          <span>= €1 di sconto</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── SISTEMA DI SMALTIMENTO ─── -->
+<section id="smaltimento">
+  <div style="text-align:center;max-width:700px;margin:0 auto 80px;">
+    <div class="eyebrow rv" style="justify-content:center;"><div class="eyebrow-line"></div><span>Il Sistema di Smaltimento</span><div class="eyebrow-line" style="transform:scaleX(-1);"></div></div>
+    <h2 class="s-title rv">Ogni materiale<br><em>ha una seconda vita.</em></h2>
+    <p class="s-body rv" style="max-width:100%;margin:0 auto;">Quello che raccogli nelle Recycle Station non finisce in discarica. Entra in un sistema circolare certificato, con partner locali che trasformano i rifiuti in risorse. Trasparenza totale, ciclo chiuso.</p>
+  </div>
+
+  <div class="smalt-flow rv d2">
+    <div class="smalt-stream plastica">
+      <div class="smalt-stream-header">
+        <div class="smalt-mat-ico">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:#88bbff;margin-bottom:4px;">Flusso 01</div>
+          <div class="smalt-mat-name">Plastica</div>
+        </div>
+      </div>
+      <p class="smalt-arrow">La plastica raccolta viene <strong>processata e trasformata</strong> — non bruciata, non sepolta. Entra in cicli produttivi che riducono il consumo di materiale vergine.</p>
+      <div class="smalt-outcomes">
+        <div class="smalt-outcome">Nuovi imballaggi e componenti auto</div>
+        <div class="smalt-outcome">Arredo urbano e pavimentazioni</div>
+        <div class="smalt-outcome">Combustibile alternativo nei cementifici (al posto del carbone)</div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,236,224,.28);margin-bottom:10px;">Partner certificati</div>
+      <div class="smalt-partners">
+        <div class="smalt-partner">ReLife Group — Modena</div>
+        <div class="smalt-partner">ECO.GE.RI. — Finale Emilia</div>
+      </div>
+    </div>
+
+    <div class="smalt-stream carta">
+      <div class="smalt-stream-header">
+        <div class="smalt-mat-ico">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:#f0b050;margin-bottom:4px;">Flusso 02</div>
+          <div class="smalt-mat-name">Carta</div>
+        </div>
+      </div>
+      <p class="smalt-arrow">La carta raccolta <strong>ritorna alla terra</strong> — trasformata in fertilizzanti naturali che alimentano l'agricoltura locale e i vigneti del territorio.</p>
+      <div class="smalt-outcomes">
+        <div class="smalt-outcome">Concimi e fertilizzanti naturali</div>
+        <div class="smalt-outcome">Ammendanti per l'agricoltura biologica</div>
+        <div class="smalt-outcome">Supporto ai vigneti e alle colture locali</div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,236,224,.28);margin-bottom:10px;">Partner certificati</div>
+      <div class="smalt-partners">
+        <div class="smalt-partner">AIMAG — Carpi, Modena</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Process connector visual -->
+  <div class="rv d3" style="margin-top:48px;padding:40px 48px;background:rgba(8,14,10,.7);border:1px solid var(--border);border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--acid),transparent);opacity:.3;"></div>
+    <div style="text-align:center;flex:1;min-width:120px;">
+      <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--acid);line-height:1;margin-bottom:6px;" class="cnt" data-t="100" data-p="" data-s="%">100%</div>
+      <div style="font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate2);">Tracciato</div>
+    </div>
+    <div style="color:var(--acid);font-size:1.5rem;">→</div>
+    <div style="text-align:center;flex:1;min-width:120px;">
+      <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--acid);line-height:1;margin-bottom:6px;">0</div>
+      <div style="font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate2);">Discarica</div>
+    </div>
+    <div style="color:var(--acid);font-size:1.5rem;">→</div>
+    <div style="text-align:center;flex:1;min-width:120px;">
+      <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--acid);line-height:1;margin-bottom:6px;font-style:italic;">Locale</div>
+      <div style="font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate2);">Partner certificati</div>
+    </div>
+    <div style="color:var(--acid);font-size:1.5rem;">→</div>
+    <div style="text-align:center;flex:1;min-width:120px;">
+      <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--acid);line-height:1;margin-bottom:6px;">∞</div>
+      <div style="font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate2);">Ciclo chiuso</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NORMATIVA ─── -->
+<section id="normativa" style="background:var(--bone);color:#080e0a;">
+  <div class="eyebrow rv"><div class="eyebrow-line"></div><span>08 — Normativa</span></div>
+  <h2 class="s-title rv" style="color:#080e0a;">Le regole cambiano ogni anno.<br><em>Noi le gestiamo.</em> Tu produci.</h2>
+  <p class="s-body rv" style="color:rgba(8,14,10,.5);">Sei vincolanti normative ambientali entrano in vigore entro il 2030. Ogni artigiano deve adeguarsi — spesso senza sapere da dove iniziare. Ri-Mani le gestisce tutte, per tutti i soci, in automatico.</p>
+
+  <div class="norm-grid rv d2">
+    <div class="norm-card">
+      <div class="norm-tag">Direttiva UE 2019/904</div>
+      <h3>SUP — Plastiche Monouso</h3>
+      <p>Vieta o limita le plastiche monouso. Dal 2025 i divieti sono estesi e le sanzioni concrete. Ogni artigiano deve trovare alternative certificate.</p>
+      <div class="norm-solve">✓ ZEROPACK è nativamente conforme. Nessun investimento aggiuntivo.</div>
+    </div>
+    <div class="norm-card">
+      <div class="norm-tag">Regolamento UE · PPWR</div>
+      <h3>Imballaggi e Rifiuti 2030</h3>
+      <p>Il regolamento più ambizioso sul packaging: tutti gli imballaggi riciclabili entro il 2030, riduzione del packaging non necessario, percentuali di materiale riciclato.</p>
+      <div class="norm-solve">✓ Guscio riciclabile + Anima idrosolubile: conformità garantita.</div>
+    </div>
+    <div class="norm-card">
+      <div class="norm-tag">Regolamento UE 10/2011</div>
+      <h3>Contatto Diretto Alimenti</h3>
+      <p>Obbligatoria per ogni packaging a contatto con alimenti. Costo: €4.800/anno + mesi di iter. Senza, è illegale usare packaging non certificato.</p>
+      <div class="norm-solve">✓ Sostenuta una volta dalla cooperativa: 0,05€ per confezione.</div>
+    </div>
+    <div class="norm-card">
+      <div class="norm-tag">D.Lgs. 116/2020 · RENTRI</div>
+      <h3>Registro Rifiuti Speciali</h3>
+      <p>Obbligatorio dal 2023 per imprese edili, meccanici, manifatturieri. Tracciamento digitale di ogni rifiuto speciale. Sanzione per inadempienza: da €2.600.</p>
+      <div class="norm-solve">✓ Ri-Mani gestisce iscrizione, compilazione e aggiornamento.</div>
+    </div>
+    <div class="norm-card">
+      <div class="norm-tag">Scadenza 30 Aprile</div>
+      <h3>MUD — Dichiarazione Rifiuti</h3>
+      <p>Dichiarazione annuale obbligatoria per rifiuti speciali. Compilazione tecnica, codici CER, scadenza fissa. Sanzione per omissione: fino a €26.000.</p>
+      <div class="norm-solve">✓ Raccolta dati automatica, presentazione MUD gestita da Ri-Mani.</div>
+    </div>
+    <div class="norm-card">
+      <div class="norm-tag">Appalti Pubblici Italiani</div>
+      <h3>CAM — Criteri Ambientali</h3>
+      <p>Requisiti obbligatori per accedere agli appalti pubblici. Sempre più richiesti anche da grandi privati nei bandi di fornitura.</p>
+      <div class="norm-solve">✓ Bollino Ri-Mani Partner = documento CAM verificabile e allegabile.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── APP STRIP ─── -->
+<div id="app-strip">
+  <div class="app-strip-inner rv">
+    <div>
+      <div class="app-strip-tag">
+        <div class="app-tag-dot"></div>
+        App Ri-Mani — In sviluppo · Q3 2026
+      </div>
+      <div class="app-strip-title">
+        Il tuo impatto ambientale,<br>
+        <strong><em>in tasca.</em></strong>
+      </div>
+      <p class="app-strip-sub">Dashboard impatto personale, mappa dei negozi sostenibili, gestione punti fedeltà, scansione QR packaging. Registrati ora per l'accesso anticipato e contribuisci a definire le funzionalità.</p>
+    </div>
+    <div class="app-strip-cta">
+      <button class="app-notify-btn" onclick="showPage('signup')">
+        <span>Accesso anticipato →</span>
+      </button>
+      <div class="app-chips">
+        <div class="app-chip">iOS</div>
+        <div class="app-chip">Android</div>
+        <div class="app-chip">Q3 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── IMPATTO ─── -->
+<section id="impatto">
+  <div class="eyebrow rv"><div class="eyebrow-line"></div><span>07 — Impatto</span></div>
+  <h2 class="s-title rv">Non green<br><em>washing</em>. <strong>Green</strong> doing.</h2>
+  <p class="s-body rv">Ogni confezione ZEROPACK ha un impatto misurabile, certificabile e comunicabile. Il report mensile è un documento reale — non uno slogan.</p>
+
+  <div class="imp-grid rv d2">
+    <div class="imp-b gr">
+      <h3>Impatto Ambientale</h3>
+      <div class="imp-big">–97%</div>
+      <div class="imp-sub">PLASTICA ELIMINATA · SCENARIO 100 IMPRESE</div>
+      <div class="imp-list">
+        <div class="imp-item"><div class="imp-dot"></div><p>Ogni confezione ZEROPACK sostituisce una confezione monouso plastica non riciclabile — con dissoluzione completa in acqua in 2 minuti.</p></div>
+        <div class="imp-item"><div class="imp-dot"></div><p>Guscio in carta certificata FSC: riciclabile nella raccolta convenzionale. Anima idrosolubile: zero residui, zero discarica.</p></div>
+        <div class="imp-item"><div class="imp-dot"></div><p>Il sistema ZEROPACK è conforme alla Direttiva SUP 2025 — aggiornamento automatico incluso per ogni socio della rete.</p></div>
+        <div class="imp-item"><div class="imp-dot"></div><p>L'indicatore antociani riduce lo spreco alimentare: il consumatore sa quando il prodotto è al massimo della qualità — sigillo rosso brillante = freschissimo.</p></div>
+      </div>
+    </div>
+    <div class="imp-b gd">
+      <h3>Impatto Economico</h3>
+      <div class="imp-big">–52%</div>
+      <div class="imp-sub">RIDUZIONE COSTO PACKAGING · MEDIA COOPERATIVE</div>
+      <div class="imp-list">
+        <div class="imp-item"><div class="imp-dot"></div><p>L'acquisto collettivo abbatte il costo del packaging del 40–60% rispetto al canale retail — con qualità certificata superiore.</p></div>
+        <div class="imp-item"><div class="imp-dot"></div><p>La certificazione EU 10/2011 condivisa elimina un costo fisso di €4.800/anno per ogni impresa della rete.</p></div>
+        <div class="imp-item"><div class="imp-dot"></div><p>Il bollino Ri-Mani Partner abilita l'accesso a gare pubbliche con requisiti CAM — mercato fino ad oggi precluso all'artigiano.</p></div>
+        <div class="imp-item"><div class="imp-dot"></div><p>La cooperativa gestisce candidature a bandi FESR e VInnovate 2025 — risorse che un singolo artigiano non potrebbe mai intercettare.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NUMERI ─── -->
+<section id="numeri">
+  <div class="num-inner">
+    <div class="eyebrow rv" style="justify-content:center;"><div class="eyebrow-line" style="background:var(--acid)"></div><span style="color:var(--acid)">05 — I numeri</span><div class="eyebrow-line" style="background:var(--acid);transform:scaleX(-1)"></div></div>
+    <h2 class="s-title rv" style="text-align:center;color:var(--bone);">Dati reali.<br><em>Nessuna approssimazione.</em></h2>
+    <div class="num-grid rv d2">
+      <div class="n-card">
+        <div class="n-val"><span class="cnt" data-t="97" data-p="–" data-s="%">–97%</span></div>
+        <div class="n-unit">plastica eliminata</div>
+        <div class="n-desc">Con 100 imprese nella rete. Dato calcolato sulla produzione media annua per filiera artigianale.</div>
+      </div>
+      <div class="n-card">
+        <div class="n-val"><span class="cnt" data-t="26000" data-p="€" data-s="">€26.000</span></div>
+        <div class="n-unit">utile netto anno 1</div>
+        <div class="n-desc">Con break-even a 5 soci. Modello calcolato su scenari conservativi verificati con CNA Imola.</div>
+      </div>
+      <div class="n-card">
+        <div class="n-val"><span class="cnt" data-t="55" data-p="" data-s="%">55%</span></div>
+        <div class="n-unit">margine unitario</div>
+        <div class="n-desc">Margine per confezione ZEROPACK rispetto al costo di produzione a regime cooperativo.</div>
+      </div>
+      <div class="n-card">
+        <div class="n-val"><span class="cnt" data-t="1400" data-p="" data-s="+">1.400+</span></div>
+        <div class="n-unit">imprese CNA Imola</div>
+        <div class="n-desc">Il bacino di utenza diretto attraverso la partnership con CNA Imola, già consolidata e avviata.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ECONOMIA ─── -->
+<section id="economia">
+  <div class="eyebrow rv"><div class="eyebrow-line"></div><span>06 — Modello Economico</span></div>
+  <h2 class="s-title rv">Sostenibilità che <em>si finanzia</em><br>da sola. Sin dal primo mese.</h2>
+  <p class="s-body rv">Tre piani costruiti per ogni dimensione d'impresa. Non paghi la sostenibilità: investi in una struttura di costi che si auto-finanzia attraverso la rete cooperativa.</p>
+
+  <div class="piani rv d2">
+    <div class="piano">
+      <div class="piano-name">Base</div>
+      <div class="piano-price"><span>€</span>600</div>
+      <div class="piano-period">6 mesi · fino a 500 unità/mese</div>
+      <div class="piano-div"></div>
+      <ul class="piano-feats">
+        <li>Packaging ZEROPACK certificato EU 10/2011</li>
+        <li>Supporto normativo continuo</li>
+        <li>Report mensile impatto ambientale</li>
+        <li>Bollino Ri-Mani Partner</li>
+        <li>Campagne social incluse</li>
+      </ul>
+      <a href="#" class="btn-piano bp-out" onclick="showPage('signup');return false;">Inizia qui</a>
+    </div>
+    <div class="piano feat">
+      <div class="piano-bdg">★ Consigliato</div>
+      <div class="piano-name">Standard</div>
+      <div class="piano-price"><span>€</span>999</div>
+      <div class="piano-period">12 mesi · fino a 1.000 unità/mese</div>
+      <div class="piano-div"></div>
+      <ul class="piano-feats">
+        <li>Tutto del piano Base</li>
+        <li>Account dedicato</li>
+        <li>Accesso community cooperativa</li>
+        <li>Aggiornamenti normativi prioritari</li>
+        <li>Demo dissoluzione in negozio</li>
+        <li>Mercato del mercoledì incluso</li>
+      </ul>
+      <a href="#" class="btn-piano bp-sol" onclick="showPage('signup');return false;">Aderisci ora</a>
+    </div>
+    <div class="piano">
+      <div class="piano-name">Cooperativa</div>
+      <div class="piano-price"><span>€</span>50</div>
+      <div class="piano-period">al mese + €0,45/confezione · pay-per-use</div>
+      <div class="piano-div"></div>
+      <ul class="piano-feats">
+        <li>Pay-per-use illimitato</li>
+        <li>Tutto del piano Standard</li>
+        <li>Governance cooperativa (voto)</li>
+        <li>Accesso bandi pubblici regionali</li>
+        <li>Dispenser Recycle Station dedicato</li>
+      </ul>
+      <a href="#" class="btn-piano bp-out" onclick="showPage('signup');return false;">Diventa Socio</a>
+    </div>
+  </div>
+
+  <div class="cogs-b rv d3">
+    <div class="cogs-title">Trasparenza Totale — Costo Reale per Confezione (piano Standard)</div>
+    <div class="cogs-g">
+      <div class="cogs-i"><div class="cogs-v">€0,09</div><div class="cogs-l">Guscio carta</div></div>
+      <div class="cogs-i"><div class="cogs-v">€0,07</div><div class="cogs-l">Anima HPMC</div></div>
+      <div class="cogs-i"><div class="cogs-v">€0,05</div><div class="cogs-l">Cert. EU quota</div></div>
+      <div class="cogs-i"><div class="cogs-v">€0,04</div><div class="cogs-l">Antociani</div></div>
+      <div class="cogs-i"><div class="cogs-v">€0,04</div><div class="cogs-l">Stampa</div></div>
+      <div class="cogs-i tot"><div class="cogs-v">€0,29</div><div class="cogs-l">COGS totale</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── UNA GIORNATA AL MERCATO ─── -->
+<section id="mercato">
+  <div class="eyebrow rv"><div class="eyebrow-line"></div><span>Community — Mercato</span></div>
+  <h2 class="s-title rv" style="color:#080e0a;">Una giornata<br><em>al mercato.</em></h2>
+  <p class="s-body rv">Ogni mercoledì mattina, il centro storico di Imola si trasforma. Non è solo vendita — è un atto di comunità. Gli artigiani incontrano i cittadini, i giovani coinvolgono gli anziani, i prodotti scompaiono nella qualità.</p>
+
+  <div class="mercato-layout rv d2">
+    <div class="mercato-hero-text">
+      <div class="mercato-date-badge">
+        <div class="mercato-date-dot"></div>
+        <span>Ogni mercoledì mattina · Centro di Imola</span>
+      </div>
+      <div class="mercato-big-text">
+        Comunità.<br>
+        <em>Socialità.</em><br>
+        <strong>Territorio reale.</strong>
+      </div>
+      <p class="mercato-desc-text">Il mercato del mercoledì non è un banchetto — è il cuore pulsante della rete Ri-Mani nel territorio. Qui si attivano le tessere fedeltà, si incontrano gli artigiani, si comprano prodotti sfusi senza plastica. È il punto dove la sostenibilità diventa esperienza fisica e relazione umana.</p>
+      <div class="mercato-values">
+        <div class="mercato-val">
+          <div class="mercato-val-n">1×</div>
+          <div class="mercato-val-l">alla settimana</div>
+        </div>
+        <div class="mercato-val">
+          <div class="mercato-val-n" style="font-style:italic;">0%</div>
+          <div class="mercato-val-l">plastica in vendita</div>
+        </div>
+        <div class="mercato-val">
+          <div class="mercato-val-n">∞</div>
+          <div class="mercato-val-l">connessioni umane</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:0;">
+      <div class="mercato-cards">
+        <div class="mercato-card">
+          <div class="mercato-card-ico">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <h4>Vendita diretta</h4>
+          <p>Prodotti sfusi, refill e packaging Zeropack. Linea benessere — shampoo, saponi — senza flaconi di plastica. Prezzi cooperativi, qualità garantita.</p>
+          <div class="mercato-card-tag">Sfuso · Refill · Zeropack</div>
+        </div>
+        <div class="mercato-card">
+          <div class="mercato-card-ico">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4>Artigiani locali</h4>
+          <p>Presenza di artigiani del territorio che ampliano l'offerta, attraggono nuovo pubblico e portano al mercato la cultura artigianale di Imola.</p>
+          <div class="mercato-card-tag">Rete · Artigianato</div>
+        </div>
+        <div class="mercato-card">
+          <div class="mercato-card-ico">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h4>Inclusività reale</h4>
+          <p>Giovani delegati che invitano personalmente gli anziani del quartiere. Una rete intergenerazionale che connette la comunità attorno a valori condivisi.</p>
+          <div class="mercato-card-tag">Anziani · Giovani · Quartiere</div>
+        </div>
+        <div class="mercato-card">
+          <div class="mercato-card-ico">
+            <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h4>Tessera fedeltà</h4>
+          <p>Attivazione e ricarica della tessera fedeltà sul posto. Punti dalle Recycle Station spendibili direttamente con gli artigiani al mercato. Circolo virtuoso chiuso.</p>
+          <div class="mercato-card-tag">Punti · App · Tessera fisica</div>
+        </div>
+      </div>
+
+      <div class="mercato-full-strip rv d3">
+        <div class="mercato-strip-ico">
+          <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3"/></svg>
+        </div>
+        <div class="mercato-strip-text">
+          <h4>Punto di ritiro e restituzione contenitori</h4>
+          <p>Il mercato è anche il luogo dove vengono ritirati e restituiti i contenitori riutilizzabili con sistema cauzione. Un ciclo tangibile, visibile, che la comunità può toccare con mano ogni settimana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MISSION PREMIUM ─── -->
+<section id="mission-premium">
+  <!-- B2B Pillar -->
+  <div class="mp-header rv">
+    <div class="mp-header-tag">
+      <div class="mp-header-line"></div>
+      <span>La Nostra Missione</span>
+      <div class="mp-header-line"></div>
+    </div>
+    <h2 class="mp-h2">
+      Un sistema <em>che unisce</em> <strong>tutto.</strong>
+    </h2>
+    <p class="mp-sub">Ri-Mani non è solo packaging. È un ecosistema circolare pensato per le imprese e per le persone — due mondi distinti che si rinforzano a vicenda.</p>
+  </div>
+
+  <div class="mp-universe rv d2">
+    <!-- B2B -->
+    <div class="mp-pillar mp-pillar-b2b">
+      <div class="mp-pillar-glow"></div>
+      <div class="mp-pillar-num">B2B</div>
+      <div class="mp-pillar-badge"><div class="mp-pillar-badge-dot"></div><span>Business · Imprese · Artigiani</span></div>
+      <h3 class="mp-pillar-title">Per le<br><em>imprese.</em></h3>
+      <p class="mp-pillar-desc">Strumenti concreti, normativa gestita, packaging che si dissolve. Zero burocrazia, massima competitività.</p>
+      <div class="mp-services">
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>Packaging biodegradabile Zeropack</h4>
+            <p>Film HPMC idrosolubile + guscio FSC. Si dissolve in &lt;2 minuti. Conformità EU 10/2011 inclusa.</p>
+          </div>
+        </div>
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>Vendita diretta del packaging</h4>
+            <p>Prezzi cooperativi, –40/60% rispetto al retail. Volumi scalabili, consegne programmate.</p>
+          </div>
+        </div>
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>Smaltimento e riciclo certificato</h4>
+            <p>Raccolta e tracciabilità tramite le nostre stazioni. Documentazione per CAM e gare pubbliche.</p>
+          </div>
+        </div>
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>Comunicazione e marketing territoriale</h4>
+            <p>Visibilità sulla rete Ri-Mani, bollino Partner certificato, presenza al mercato e nelle campagne digitali.</p>
+          </div>
+        </div>
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>Adempimenti amministrativi rifiuti</h4>
+            <p>RENTRI, MUD, dichiarazioni ambientali — tutto gestito da noi. L'artigiano non rischia sanzioni.</p>
+          </div>
+        </div>
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>Aggiornamenti normative EU</h4>
+            <p>Direttiva SUP, PPWR, CAM in tempo reale. Notifiche automatiche, mai sanzioni a sorpresa.</p>
+          </div>
+        </div>
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>App Ri-Mani <span style="font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acid);background:rgba(0,200,100,.1);border:1px solid rgba(0,200,100,.22);border-radius:100px;padding:2px 8px;vertical-align:middle;margin-left:6px;">B2B + B2C</span></h4>
+            <p>Dashboard ordini, gestione soci, tracciabilità packaging, notifiche normative. La stessa app connette anche i cittadini — un'unica piattaforma per tutto l'ecosistema.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B2C -->
+    <div class="mp-pillar mp-pillar-b2c">
+      <div class="mp-pillar-glow"></div>
+      <div class="mp-pillar-num">B2C</div>
+      <div class="mp-pillar-badge"><div class="mp-pillar-badge-dot"></div><span>Community · Cittadini · Imola</span></div>
+      <h3 class="mp-pillar-title">Per la<br><em>comunità.</em></h3>
+      <p class="mp-pillar-desc">Recycle Station, mercato, app e tessera fedeltà. La sostenibilità non è solo per le imprese — è per tutti, ogni giorno.</p>
+      <div class="mp-services">
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>Packaging Zeropack diretto</h4>
+            <p>Acquisto diretto del packaging biodegradabile. Disponibile al mercato e tramite app Ri-Mani.</p>
+          </div>
+        </div>
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>Recycle Station</h4>
+            <p>Dispenser intelligenti nel centro storico. Conferisci, accumuli punti fedeltà, spendibili in tutta la rete.</p>
+          </div>
+        </div>
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>Ri-Mani nel cuore di Imola</h4>
+            <p>Una giornata al mercato del mercoledì. Vendita diretta, artigiani locali, connessioni reali tra generazioni.</p>
+          </div>
+        </div>
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>Marketing relazionale</h4>
+            <p>Tessera fedeltà fisica e digitale. Premi, iniziative di quartiere, coinvolgimento intergenerazionale.</p>
+          </div>
+        </div>
+        <div class="mp-service">
+          <div class="mp-svc-ico">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div class="mp-svc-content">
+            <h4>App Ri-Mani <span style="font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acid);background:rgba(0,200,100,.1);border:1px solid rgba(0,200,100,.22);border-radius:100px;padding:2px 8px;vertical-align:middle;margin-left:6px;">B2B + B2C</span></h4>
+            <p>Dashboard impatto personale, mappa sostenibile, punti fedeltà, scansione QR packaging. La stessa app serve anche le imprese — iOS e Android.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connector bar -->
+  <div class="mp-connector rv d3">
+    <div class="mp-connector-orb">
+      <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+    </div>
+    <div class="mp-connector-text">
+      <h4>Un ecosistema circolare. Un'unica rete.</h4>
+      <p>B2B e B2C non sono due strade separate — sono le due facce di un sistema che si chiude. Le imprese portano il packaging, i cittadini portano i rifiuti. L'app connette entrambi. Il valore circola.</p>
+    </div>
+    <div class="mp-connector-stats">
+      <div class="mp-connector-stat">
+        <div class="mp-connector-stat-v">1.400<span style="font-size:1rem">+</span></div>
+        <div class="mp-connector-stat-l">Imprese CNA</div>
+      </div>
+      <div class="mp-connector-stat">
+        <div class="mp-connector-stat-v">∞</div>
+        <div class="mp-connector-stat-l">Connessioni</div>
+      </div>
+      <div class="mp-connector-stat">
+        <div class="mp-connector-stat-v">1</div>
+        <div class="mp-connector-stat-l">Sistema unico</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section id="cta">
+  <h2 class="cta-h rv">
+    Perché la sostenibilità<br>
+    <em>nasce</em>
+    <strong>dalle tue mani.</strong>
+  </h2>
+  <div class="cta-payoff rv d1">"Il futuro non si aspetta. Si <em>costruisce</em>."</div>
+  <p class="cta-p rv d2">Ri-Mani è un progetto nato a Imola, pensato per gli artigiani italiani, costruito da chi ha deciso di smettere di aspettare che qualcun altro risolva il problema.</p>
+  <div class="cta-acts rv d3">
+    <button class="btn-cw" onclick="showPage('signup')">Entra nella Rete</button>
+    <a href="#problema" class="btn-cgw">Scopri il Progetto</a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="ft-g">
+    <div>
+      <div class="ft-brand">Ri<em>-Mani</em></div>
+      <p class="ft-tag">Il packaging che scompare. La cooperativa che resta.<br>Il futuro non si aspetta. Si costruisce.<br><br>Istituto Paolini Cassiano · CNA Imola · 2026</p>
+    </div>
+    <div class="ft-col">
+      <h5>Progetto</h5>
+      <ul>
+        <li onclick="document.querySelector('#problema')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">La Sfida</li>
+        <li onclick="document.querySelector('#cna-partnership')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">CNA Partnership</li>
+        <li onclick="document.querySelector('#sistema')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">Sistema ZEROPACK</li>
+        <li onclick="document.querySelector('#normativa')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">Normativa</li>
+        <li onclick="document.querySelector('#economia')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">Modello Economico</li>
+        <li onclick="document.querySelector('#impatto')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">Impatto Ambientale</li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Community</h5>
+      <ul>
+        <li onclick="document.querySelector('#settori')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">Settori CNA</li>
+        <li onclick="document.querySelector('#recycle-station')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">Recycle Station</li>
+        <li onclick="document.querySelector('#smaltimento')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">Sistema Smaltimento</li>
+        <li onclick="document.querySelector('#mercato')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">Mercato del Mercoledì</li>
+        <li onclick="document.querySelector('#app-strip')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">App Ri-Mani</li>
+        <li onclick="document.querySelector('#mission-premium')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">La Missione</li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Settori CNA</h5>
+      <ul>
+        <li onclick="document.querySelector('#settori')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">CNA AgroAlimentare</li>
+        <li onclick="document.querySelector('#settori')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">CNA Costruzioni</li>
+        <li onclick="document.querySelector('#settori')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">CNA Benessere</li>
+        <li onclick="document.querySelector('#settori')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">CNA Produzione</li>
+        <li onclick="document.querySelector('#settori')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">CNA Moda</li>
+        <li onclick="document.querySelector('#settori')?.scrollIntoView({behavior:'smooth'})" style="cursor:none;">CNA Trasporti</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2026 Ri-Mani — Istituto Paolini Cassiano, Imola</p>
+    <p>Concorso CNA Imola — Scuole 2025/2026</p>
+  </div>
+</footer>
+
+</div><!-- /main-page -->
+
+
+</div><!-- /main-page -->
+
+<!-- ══════════════════ SIGNUP PAGE ══════════════════ -->
+<div id="signup-page" class="page">
+  <div class="sp-bg"></div>
+  <div class="sp-geo">
+    <svg width="600" height="600" style="position:absolute;top:-100px;right:-100px;opacity:.05;" aria-hidden="true">
+      <circle cx="300" cy="300" r="280" stroke="#00c864" stroke-width="1" fill="none"/>
+      <circle cx="300" cy="300" r="180" stroke="#00c864" stroke-width=".5" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="sp-wrap">
+    <div class="sp-left">
+      <div class="sp-l-inner">
+        <a href="#" class="sp-logo" onclick="showPage('main')">Ri<em>-Mani</em></a>
+        <p class="sp-tagline">Il packaging che scompare. La rete che rimane.</p>
+        <div class="sp-why">
+          <div class="sp-why-item">
+            <div class="sp-why-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <div class="sp-why-text"><h4>Break-even con 5 imprese</h4><p>Il modello cooperativo è sostenibile da subito, anche nella fase di avvio.</p></div>
+          </div>
+          <div class="sp-why-item">
+            <div class="sp-why-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="sp-why-text"><h4>Certificazione inclusa</h4><p>EU 10/2011 per tutti i soci, senza costi aggiuntivi e senza attese burocratiche.</p></div>
+          </div>
+          <div class="sp-why-item">
+            <div class="sp-why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+            <div class="sp-why-text"><h4>Partner fondatore</h4><p>Non sei un cliente: sei parte della rete con voce in capitolo e accesso privilegiato alle risorse cooperative.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="sp-bottom">
+        <div class="sp-stats">
+          <div><div class="sp-stat-v">€26k</div><div class="sp-stat-l">Utile netto anno 1</div></div>
+          <div><div class="sp-stat-v">–97%</div><div class="sp-stat-l">Plastica con 100 soci</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sp-right">
+      <div class="sp-form-head">
+        <div class="sp-step" id="spStep">Step 1 di 3</div>
+        <h2 class="sp-form-title">Entra nella <em>rete.</em></h2>
+        <p class="sp-form-sub">18 fondatori stanno già costruendo il futuro del packaging artigianale. Unisciti a loro.</p>
+      </div>
+
+      <div class="sp-progress">
+        <div class="sp-prog-step active" id="prog0"></div>
+        <div class="sp-prog-step" id="prog1"></div>
+        <div class="sp-prog-step" id="prog2"></div>
+      </div>
+
+      <div id="sp-form-container">
+        <!-- Step 1 -->
+        <div class="sp-form-step show" id="step1">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Nome impresa</label><input class="form-input" type="text" placeholder="es. Macelleria Rossi"/></div>
+            <div class="form-group"><label class="form-label">Settore CNA</label>
+              <select class="form-select">
+                <option value="">Seleziona il tuo settore</option>
+                <option>CNA AgroAlimentare</option>
+                <option>CNA Costruzioni</option>
+                <option>CNA Benessere e Sanità</option>
+                <option>CNA Produzione</option>
+                <option>CNA Moda</option>
+                <option>CNA Trasporti</option>
+                <option>Altro settore CNA</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Nome referente</label><input class="form-input" type="text" placeholder="Nome e cognome"/></div>
+            <div class="form-group"><label class="form-label">Telefono</label><input class="form-input" type="tel" placeholder="+39 …"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Città</label><input class="form-input" type="text" placeholder="es. Imola (BO)"/></div>
+          <div class="form-nav">
+            <div></div>
+            <button class="btn-fnav btn-fnav-next" onclick="goStep(2)">Continua →</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="sp-form-step" id="step2">
+          <div class="form-group">
+            <label class="form-label">Tipo di attività</label>
+            <div class="tipo-grid">
+              <button class="tipo-opt" onclick="selTipo(this)">🥩 Macelleria / Gastronomia</button>
+              <button class="tipo-opt" onclick="selTipo(this)">🐟 Pescheria</button>
+              <button class="tipo-opt" onclick="selTipo(this)">🍞 Forno / Pasticceria</button>
+              <button class="tipo-opt" onclick="selTipo(this)">🏗 Impresa Edile</button>
+              <button class="tipo-opt" onclick="selTipo(this)">💆 Salone / Benessere</button>
+              <button class="tipo-opt" onclick="selTipo(this)">🏭 Manifattura</button>
+              <button class="tipo-opt" onclick="selTipo(this)">🚚 Trasporti / Logistica</button>
+              <button class="tipo-opt" onclick="selTipo(this)">✦ Altro</button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:24px;">
+            <label class="form-label">Piano di interesse</label>
+            <div class="plan-choice">
+              <div class="plan-opt" onclick="selPlan(this)">
+                <div class="plan-opt-name">Base</div>
+                <div class="plan-opt-price">€600</div>
+                <div class="plan-opt-sub">6 mesi</div>
+                <div class="plan-opt-check"><svg viewBox="0 0 10 8"><path d="M1 4l3 3L9 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div class="plan-opt sel" onclick="selPlan(this)">
+                <div class="plan-opt-name">Standard</div>
+                <div class="plan-opt-price">€999</div>
+                <div class="plan-opt-sub">12 mesi</div>
+                <div class="plan-opt-check"><svg viewBox="0 0 10 8"><path d="M1 4l3 3L9 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div class="plan-opt" onclick="selPlan(this)">
+                <div class="plan-opt-name">Cooperativa</div>
+                <div class="plan-opt-price">€50</div>
+                <div class="plan-opt-sub">/ mese + €0,45/pz</div>
+                <div class="plan-opt-check"><svg viewBox="0 0 10 8"><path d="M1 4l3 3L9 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-fnav btn-fnav-back" onclick="goStep(1)">← Indietro</button>
+            <button class="btn-fnav btn-fnav-next" onclick="goStep(3)">Continua →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="sp-form-step" id="step3">
+          <div class="form-group"><label class="form-label">Email aziendale</label><input class="form-input" type="email" placeholder="email@tuaimpresa.it"/></div>
+          <div class="form-group"><label class="form-label">Come ci hai conosciuto?</label>
+            <select class="form-select">
+              <option value="">Seleziona</option>
+              <option>Tramite CNA</option>
+              <option>Passaparola</option>
+              <option>Social media</option>
+              <option>Evento / Fiera</option>
+              <option>Ricerca online</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Note (opzionale)</label><textarea class="form-textarea" placeholder="Raccontaci la tua situazione o le tue esigenze specifiche…"></textarea></div>
+          <div class="form-group" style="display:flex;gap:12px;align-items:flex-start;margin-top:6px;">
+            <input type="checkbox" id="f-privacy" style="margin-top:3px;accent-color:var(--acid);cursor:none;"/>
+            <label for="f-privacy" style="font-size:.75rem;line-height:1.65;color:var(--slate2);cursor:none;">Acconsento al trattamento dei dati personali per le finalità descritte. Il progetto Ri-Mani è promosso dall'Istituto Paolini Cassiano in collaborazione con CNA Imola.</label>
+          </div>
+          <div class="form-nav">
+            <button class="btn-fnav btn-fnav-back" onclick="goStep(2)">← Indietro</button>
+            <button class="btn-fnav btn-fnav-next" onclick="submitForm()">Invia candidatura</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="sp-success" id="spSuccess">
+        <div class="success-ring">
+          <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3 class="success-h">Benvenuto nella rete.</h3>
+        <p class="success-p">Il team Ri-Mani ti contatterà entro 48 ore per confermare la tua adesione e guidarti nell'onboarding cooperativo.</p>
+        <div class="success-steps">
+          <div class="ss-item"><div class="ss-num">1</div><div class="ss-text">Riceverai una email di conferma con i dettagli del tuo piano</div></div>
+          <div class="ss-item"><div class="ss-num">2</div><div class="ss-text">Un membro del team ti chiamerà per la demo ZEROPACK</div></div>
+          <div class="ss-item"><div class="ss-num">3</div><div class="ss-text">Accedi alla community cooperativa e al report mensile di impatto</div></div>
+        </div>
+        <button class="btn-main" style="margin-top:8px;" onclick="showPage('main')">Torna al sito</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /signup-page -->
+
+<script>
+/* ─── CURSOR ─── */
+const cur = document.getElementById('cur');
+const cur2 = document.getElementById('cur2');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{ mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'; });
+(function tick(){ fx+=(mx-fx)*.1;fy+=(my-fy)*.1;cur2.style.left=fx+'px';cur2.style.top=fy+'px';requestAnimationFrame(tick); })();
+const hoverEls='a,button,.h-stat,.piano,.p3,.p-card,.settore-card,.layer,.n-card,.imp-b,.norm-card,.ben,.fp-btn,.h-pkg,.h-feat,.cogs-i,.zp-3d,.pkg-thumb,.plan-opt,.tipo-opt,.mission-item,.cna-item,.cna-card,.rs-step,.smalt-stream,.mercato-card,.cna-cat,.mission-col';
+document.querySelectorAll(hoverEls).forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+/* ─── PAGE SWITCH ─── */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id+'-page').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ─── NAV SCROLL ─── */
+const navEl=document.getElementById('nav');
+window.addEventListener('scroll',()=>navEl.classList.toggle('sc',window.scrollY>60));
+
+/* ─── SCROLL REVEAL ─── */
+const rvObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('on');rvObs.unobserve(e.target);} });
+},{threshold:.07,rootMargin:'0px 0px -48px 0px'});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+
+/* ─── COUNTERS ─── */
+function animCount(el){
+  const target=parseInt(el.dataset.t);
+  const prefix=el.dataset.p||'';
+  const suffix=el.dataset.s||'';
+  const duration=2000;
+  const start=performance.now();
+  (function update(now){
+    const pct=Math.min((now-start)/duration,1);
+    const ease=1-Math.pow(1-pct,3);
+    const val=Math.round(ease*target);
+    el.textContent=prefix+(target>=1000?val.toLocaleString('it-IT'):val)+suffix;
+    if(pct<1)requestAnimationFrame(update);
+  })(performance.now());
+}
+const cntObs=new IntersectionObserver(entries=>{
+  entries.forEach(x=>{ if(x.isIntersecting){animCount(x.target);cntObs.unobserve(x.target);} });
+},{threshold:.5});
+document.querySelectorAll('.cnt').forEach(el=>cntObs.observe(el));
+
+/* ─── FRESHNESS DEMO ─── */
+const freshnessStates={
+  fresco:{w:'95%',bg:'linear-gradient(90deg,#c01010,#ff4030)',sc:'red',title:'Prodotto freschissimo — al massimo della qualità',desc:'Sigillo rosso brillante. Antociani integri, ossidazione zero. Consumare subito per il massimo sapore.',sealClass:'red',sealLabel:'Freschissimo'},
+  medio:{w:'50%',bg:'linear-gradient(90deg,#c8a020,#ffe060)',sc:'amber',title:'Prestare attenzione — consumare oggi',desc:'Sigillo ambra. Inizio di ossidazione rilevato dagli antociani. Consumare preferibilmente entro oggi.',sealClass:'amber',sealLabel:'Attenzione'},
+  scaduto:{w:'6%',bg:'linear-gradient(90deg,#0a6a2a,#00c864)',sc:'green',title:'Prodotto scaduto — non consumare',desc:'Sigillo verde. Ossidazione significativa rilevata. Antociani degradati. Non consumare.',sealClass:'green',sealLabel:'Scaduto'}
+};
+function setFresh(state,btn){
+  const d=freshnessStates[state];
+  document.querySelectorAll('.fp-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('fpFill').style.width=d.w;
+  document.getElementById('fpFill').style.background=d.bg;
+  const fpSeal=document.getElementById('fpSeal');
+  fpSeal.className='fp-seal '+d.sealClass;
+  document.getElementById('fpTitle').textContent=d.title;
+  document.getElementById('fpDesc').textContent=d.desc;
+  const zpSeal=document.getElementById('zpSeal');
+  zpSeal.className='zp-seal-outer '+d.sealClass;
+  document.getElementById('zpSealLabel').textContent=d.sealLabel;
+}
+
+/* ─── NEW FRESHNESS DEMO (full section) ─── */
+const freshNewStates = {
+  fresco: {
+    tag:'FRESCHISSIMO',name:'Freschissimo',colorClass:'red',
+    desc:'Sigillo rosso brillante. Gli antociani sono integri — nessuna ossidazione rilevata. Il prodotto è al massimo della sua qualità e sapore. Consumare subito.',
+    meter:'4%',meterBg:'linear-gradient(90deg,#c01010,#ff5040)',
+    sealLabel:'Freschissimo',
+    orb1:'rgba(200,30,10,.18)',orb2:'rgba(200,30,10,.10)',
+    activeDays:7,
+  },
+  medio: {
+    tag:'ATTENZIONE',name:'In Ossidazione',colorClass:'amber',
+    desc:'Sigillo ambra. Gli antociani iniziano a degradarsi — ossidazione parziale rilevata. Qualità in calo. Consumare preferibilmente entro oggi.',
+    meter:'50%',meterBg:'linear-gradient(90deg,#c08010,#ffe060)',
+    sealLabel:'Attenzione',
+    orb1:'rgba(180,140,0,.16)',orb2:'rgba(180,140,0,.09)',
+    activeDays:4,
+  },
+  scaduto: {
+    tag:'SCADUTO',name:'Scaduto',colorClass:'green',
+    desc:'Sigillo verde. Gli antociani sono completamente degradati — ossidazione significativa. Non consumare. Il packaging ha svolto il suo compito.',
+    meter:'96%',meterBg:'linear-gradient(90deg,#007030,#40d060)',
+    sealLabel:'Scaduto',
+    orb1:'rgba(0,120,40,.14)',orb2:'rgba(0,120,40,.08)',
+    activeDays:1,
+  }
+};
+
+function buildDaysBar(activeDays){
+  const bar=document.getElementById('fdDaysBar');
+  if(!bar)return;
+  bar.innerHTML='';
+  const colors={7:'linear-gradient(90deg,#c01010,#ff5040)',4:'linear-gradient(90deg,#c08010,#ffe060)',1:'linear-gradient(90deg,#007030,#40d060)'};
+  const col = activeDays===7?colors[7]:activeDays===4?colors[4]:colors[1];
+  for(let i=7;i>=1;i--){
+    const seg=document.createElement('div');
+    seg.className='fd-day-seg';
+    seg.style.background = i <= activeDays ? col : 'rgba(255,255,255,.07)';
+    seg.style.opacity = i <= activeDays ? '1' : '0.3';
+    bar.appendChild(seg);
+  }
+}
+
+function setFreshNew(state,btn){
+  const d=freshNewStates[state];
+  document.querySelectorAll('.fd-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  // update left info
+  const tag=document.getElementById('fdStateTag');
+  const name=document.getElementById('fdStateName');
+  const desc=document.getElementById('fdStateDesc');
+  tag.textContent=d.tag;
+  tag.className='fd-state-tag '+d.colorClass;
+  name.textContent=d.name;
+  name.className='fd-state-name '+d.colorClass;
+  desc.style.opacity='0';
+  setTimeout(()=>{desc.textContent=d.desc;desc.style.opacity='1';},200);
+  // meter
+  const fill=document.getElementById('fdMeterFill');
+  fill.style.width=d.meter;
+  fill.style.background=d.meterBg;
+  // seal
+  const seal=document.getElementById('fdSeal');
+  seal.className='fd-pkg-seal '+d.colorClass;
+  document.getElementById('fdSealLabel').textContent=d.sealLabel;
+  // also update legacy zpSeal if exists
+  const zpSeal=document.getElementById('zpSeal');
+  if(zpSeal){zpSeal.className='zp-seal-outer '+d.colorClass;}
+  const zpLbl=document.getElementById('zpSealLabel');
+  if(zpLbl){zpLbl.textContent=d.sealLabel;}
+  // ambient
+  document.getElementById('fdOrb1').style.background=`radial-gradient(circle,${d.orb1} 0%,transparent 65%)`;
+  document.getElementById('fdOrb2').style.background=`radial-gradient(circle,${d.orb2} 0%,transparent 65%)`;
+  // days bar
+  buildDaysBar(d.activeDays);
+  // also update legacy panel if visible
+  if(typeof freshnessStates!=='undefined'){
+    const ls=state==='fresco'?freshnessStates.fresco:state==='medio'?freshnessStates.medio:freshnessStates.scaduto;
+    const fpFill=document.getElementById('fpFill');
+    if(fpFill){fpFill.style.width=ls.w;fpFill.style.background=ls.bg;}
+    const fpSeal=document.getElementById('fpSeal');
+    if(fpSeal){fpSeal.className='fp-seal '+ls.sealClass;}
+    const fpTitle=document.getElementById('fpTitle');
+    if(fpTitle){fpTitle.textContent=ls.title;}
+    const fpDesc=document.getElementById('fpDesc');
+    if(fpDesc){fpDesc.textContent=ls.desc;}
+  }
+}
+// Init
+buildDaysBar(7);
+
+/* ─── RECYCLE STATION FLIP ─── */
+function rsFlip(btn, side){
+  document.querySelectorAll('.rs-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const outer = document.getElementById('rsFlipOuter');
+  if(side === 'back') outer.classList.add('flipped');
+  else outer.classList.remove('flipped');
+}
+
+/* ─── LOYALTY CARD LIVE COUNTER ─── */
+(function(){
+  const el = document.getElementById('loyaltyPts');
+  if(!el) return;
+  let base = 1247;
+  let displayed = base;
+  function formatPts(n){
+    if(n>=1000){ const s=n.toString(); return s.slice(0,-3)+'<span>,</span>'+s.slice(-3); }
+    return n.toString();
+  }
+  // Animate new points earned every ~8s
+  setInterval(()=>{
+    const gain = [15,20,25,50][Math.floor(Math.random()*4)];
+    base += gain;
+    const start = displayed;
+    const end = base;
+    const dur = 900;
+    const t0 = performance.now();
+    (function tick(now){
+      const p = Math.min((now-t0)/dur,1);
+      const ease = 1-Math.pow(1-p,3);
+      displayed = Math.round(start + (end-start)*ease);
+      el.innerHTML = formatPts(displayed);
+      if(p<1) requestAnimationFrame(tick);
+    })(performance.now());
+    // Also pulse the notification
+    const notif = document.getElementById('rsNotifPts');
+    if(notif){ notif.textContent = '+'+gain; }
+    const sub = document.getElementById('rsNotifSub');
+    if(sub){ sub.textContent = ['Plastica conferita','Carta conferita'][Math.floor(Math.random()*2)]+' · ora'; }
+  }, 7500);
+})();
+
+/* ─── PARALLAX TILT for fd pkg ─── */
+document.addEventListener('mousemove',e=>{
+  const pkg2=document.getElementById('fdPkg');
+  if(!pkg2)return;
+  const x=(e.clientX/window.innerWidth-.5)*16;
+  const y=(e.clientY/window.innerHeight-.5)*10;
+  pkg2.style.animation='none';
+  pkg2.style.transform=`rotateY(${x-12}deg) rotateX(${-y*.55+5}deg)`;
+});
+
+
+document.addEventListener('mousemove',e=>{
+  const pkg=document.getElementById('zpPkg');
+  if(!pkg)return;
+  const x=(e.clientX/window.innerWidth-.5)*22;
+  const y=(e.clientY/window.innerHeight-.5)*14;
+  pkg.style.animation='none';
+  pkg.style.transform=`rotateY(${x-12}deg) rotateX(${-y*.55+6}deg)`;
+});
+
+/* ─── SMOOTH SCROLL ─── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const h=a.getAttribute('href');
+    if(h==='#')return;
+    e.preventDefault();
+    const target=document.querySelector(h);
+    if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+/* ─── SIGNUP FORM ─── */
+let curStep=1;
+function goStep(n){
+  document.getElementById('step'+curStep).classList.remove('show');
+  curStep=n;
+  document.getElementById('step'+curStep).classList.add('show');
+  for(let i=0;i<3;i++){
+    const p=document.getElementById('prog'+i);
+    p.classList.remove('done','active');
+    if(i<n-1)p.classList.add('done');
+    else if(i===n-1)p.classList.add('active');
+  }
+  document.getElementById('spStep').textContent='Step '+n+' di 3';
+}
+function selTipo(btn){ document.querySelectorAll('.tipo-opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel'); }
+function selPlan(el){ document.querySelectorAll('.plan-opt').forEach(b=>b.classList.remove('sel'));el.classList.add('sel'); }
+function submitForm(){
+  const privacy=document.getElementById('f-privacy');
+  if(!privacy.checked){privacy.style.outline='2px solid rgba(192,40,20,.7)';setTimeout(()=>privacy.style.outline='',2200);return;}
+  document.getElementById('sp-form-container').style.display='none';
+  document.getElementById('spSuccess').classList.add('show');
+}
+</script>
+</body>
+</html>
